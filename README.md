@@ -6,7 +6,7 @@
 - `private/days.js`  → todos los mensajes (24 días + cartitas). Edita aquí.
 - `private/config.json` → topic de ntfy (suscríbete a ESE nombre en la app) y código secreto.
 - `private/media/` → fotos/audios (`media/dia3.jpg`, `media/navidad-soft.mp3`, …). Solo se publican los de días ya abiertos.
-- `src/index.template.html` → la página. `build.py` → genera `dist/`.
+- `src/index.html`, `src/styles.css`, `src/app.js` → estructura HTML, estilos CSS y lógica JS. `build.py` → genera `dist/`.
 
 ## Probar en tu PC
 - `python3 build.py --preview` y abre `dist/index.html` (muestra los 24 días + notas chatReference). **No subir ese dist.**

@@ -52,9 +52,11 @@ def main():
     (dist / "media").mkdir(parents=True)
 
     gate = node(H53 + "console.log(h53(process.argv[1].trim().toLowerCase()))", cfg["gate_code"]).strip()
-    html = (ROOT / "src/index.template.html").read_text(encoding="utf-8")
-    html = html.replace("__NTFY_TOPIC__", cfg["ntfy_topic"]).replace("__GATE_HASH__", gate)
-    (dist / "index.html").write_text(html, encoding="utf-8")
+    shutil.copy(ROOT / "src/index.html", dist / "index.html")
+    shutil.copy(ROOT / "src/styles.css", dist / "styles.css")
+    js = (ROOT / "src/app.js").read_text(encoding="utf-8")
+    js = js.replace("__NTFY_TOPIC__", cfg["ntfy_topic"]).replace("__GATE_HASH__", gate)
+    (dist / "app.js").write_text(js, encoding="utf-8")
     (dist / "data.js").write_text("window.ADVENT_DATA=" + json.dumps({"days": days, "notes": notes}, ensure_ascii=False) + ";", encoding="utf-8")
 
     # media: solo lo que usan los días publicados + la música de fondo

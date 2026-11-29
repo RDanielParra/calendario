@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#ffe9f0">
+<title>Calendario de Adviento ✨</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>💗</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="snow"></canvas>
+
+<header>
+  <div id="heroSlot"></div>
+  <h1>Calendario de Adviento</h1>
+  <p class="sub">24 sorpresitas · una por día · hechas con muchísimo cariño 💗</p>
+  <div class="bubble">Aquí manda Piojo… <b>temporalmente</b>. 😌 (En todo lo demás ya sabemos quién manda.)</div>
+  <p class="status" id="status"></p>
+  <div id="logroBadge" hidden><span class="badge">🏆 La Más Desesperada del Universo</span></div>
+</header>
+
+<section id="wait" hidden>
+  <div class="wcard">
+    <h3>✨ Sala de espera ✨</h3>
+    <div class="cd" id="cd"></div>
+    <div class="acts">
+      <button class="act a0" id="actTocador"><i>💄</i>Mi tocador<br><small>de Navidad</small></button>
+      <button class="act a1" id="actGame"><i>🎁</i>Atrapa<br><small>regalitos</small></button>
+      <button class="act a2" id="actNotes"><i>💌</i>Cartitas<br><small id="notesCount"></small></button>
+    </div>
+  </div>
+</section>
+
+<main><div class="case"><div id="grid"></div></div></main>
+
+<footer>
+  <div>Hecho con 💗 por Piojo, para la mejor jefa del universo.</div>
+  <div id="pfoot" hidden><button class="pbtn" id="previewBtn">🛠️ Modo Vista Previa (Piojo): OFF</button><button class="pbtn" id="resetBtn" hidden>↺ Reiniciar progreso</button></div>
+</footer>
+
+<div id="modal" class="modal" hidden><div class="card" role="dialog" aria-modal="true"><button class="x" id="mclose" aria-label="Cerrar">✕</button><div id="mbody"></div></div></div>
+<div id="overlay" class="overlay" hidden></div>
+<div id="toast"></div>
+<div id="fx"></div>
+<div id="player"><button id="pbtn" aria-label="Música">▶</button><input id="vol" type="range" min="0" max="100" value="25" aria-label="Volumen"><span id="plabel">🎵 navidad soft</span></div>
+<audio id="bgm" loop preload="none"></audio>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
