@@ -51,6 +51,21 @@ def main():
         shutil.rmtree(dist)
     (dist / "media").mkdir(parents=True)
 
+    # media: solo lo que usan los días publicados + la música de fondo
+    wanted = {"media/navidad-soft.mp3"}
+    for d in days:
+        for k in ("imageUrl", "audioUrl"):
+            if d.get(k):
+                if (ROOT / "private" / d[k]).exists():
+                    wanted.add(d[k])
+                else:
+                    print(f"aviso: falta private/{d[k]} (se omitirá hasta que lo agregues)", file=sys.stderr)
+                    d[k] = ""
+        for im in d.get("images") or []:
+            u = im["url"] if isinstance(im, dict) else im
+            if u:
+                wanted.add(u)
+
     gate = node(H53 + "console.log(h53(process.argv[1].trim().toLowerCase()))", cfg["gate_code"]).strip()
     shutil.copy(ROOT / "src/index.html", dist / "index.html")
     shutil.copy(ROOT / "src/styles.css", dist / "styles.css")
@@ -59,12 +74,6 @@ def main():
     (dist / "app.js").write_text(js, encoding="utf-8")
     (dist / "data.js").write_text("window.ADVENT_DATA=" + json.dumps({"days": days, "notes": notes}, ensure_ascii=False) + ";", encoding="utf-8")
 
-    # media: solo lo que usan los días publicados + la música de fondo
-    wanted = {"media/navidad-soft.mp3"}
-    for d in days:
-        for k in ("imageUrl", "audioUrl"):
-            if d.get(k):
-                wanted.add(d[k])
     for rel in wanted:
         src = ROOT / "private" / rel
         if src.exists():

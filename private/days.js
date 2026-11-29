@@ -1,5 +1,6 @@
 /* =====================================================================
    CARTITAS DE ESPERA (24 al 30 de noviembre).
+   24 al 28 intactos; editado del 29 en adelante.
    ===================================================================== */
 const WAIT_NOTES = [
  { d:24, title:"Bienvenida, bonita", text:`Sé que te hubiera gustado un calendario de adviento de maquillaje y no pude dártelo. Así que hice este, a mi manera y con todo el cariño del mundo 💗\n\nTodavía faltan unos días para el 1, pero mientras tanto: pasa por el tocador, atrapa regalitos y vuelve cada día por una cartita.` },
@@ -7,250 +8,446 @@ const WAIT_NOTES = [
  { d:26, title:"Misión de hoy", text:`Ve al tocador, píntate a tu gusto y guarda tu look. Quiero saber qué labios y qué sombras elegirías para Navidad 💄` },
  { d:27, title:"Dato curioso", text:`Tu risa (sí, esa de "JDLAKAJA") es de mis sonidos favoritos. Guárdame una para cuando abras el día 1.` },
  { d:28, title:"Pequeña confesión", text:`Me emociona más verte abrir esto que cualquier regalo que haya dado. Tú sigue picándole a lo que está bloqueado, que yo me divierto 😌` },
- { d:29, title:"Faltan dos días", text:`Spoiler: hay vales, hay cartas, hay risas, hay recuerdos nuestros y hasta una canción con guitarra. No digo más.` },
- { d:30, title:"Mañana empieza todo", text:`Ve a dormir temprano (sé que no lo harás) y abre el día 1 apenas amanezca. Te amo, nooboo 💗` }
+ { d:29, title:"Ya casi amor", text:`Ola mor, ya solo faltan 2 días para que se abra la primera ventanita.\n\nNo te voy a hacer mucho spoiler pq luego quieres saber todo de una vez xd pero hay recuerdos nuestros, vales, jueguitos y hasta algo con guitarra. Aguanta tantito más bonita ❤` },
+ { d:30, title:"Mañana empieza", text:`Ahora sí, ya mañana se abre el día 1.\n\nIntenta dormir temprano (aunque los dos sabemos que igual nos vamos a desvelar) y apenas te levantes vienes a abrir la primera ventanita. Te amo mucho amor ❤` }
 ];
 
 /* =====================================================================
    CALENDAR_DAYS: edita aquí todo el contenido.
    type: "romantic" | "funny" | "coupon"
-   chatReference: SOLO lo ves tú (en Modo Vista Previa): fecha/hora del .txt para buscar fotos/audios.
-   imageUrl / audioUrl: opcionales (rutas locales tipo "media/dia3.jpg"). Vacíos = ilustración automática.
+   chatReference: SOLO lo ves tú (en Modo Vista Previa).
+   imageUrl / images / audioUrl: rutas relativas tipo "media/foto.jpg".
    link: opcional {url, text}. En los "coupon", el title es el nombre del vale.
    ===================================================================== */
 const CALENDAR_DAYS = [
- { day:1, type:"romantic", title:"Primera ventanita",
-   interactive:{"kind": "scratch", "label": "Raspa aquí con tu dedito ✨"},
-   chatReference:"Sin foto obligatoria. Idea opcional: tu foto con la vela, 31/10/2026 11:22 p. m. (Multimedia omitido).",
-   message:`Hola, amor 🎄
+ { day:1, type:"romantic", title:"¡Por fin es 1 de diciembre!",
+   interactive:{
+     "kind": "unbox",
+     "intro": "Tu primer regalo de diciembre está listo amor ✨",
+     "contractTitle": "📜 Reglas oficiales de diciembre",
+     "rules": [
+       "Prometo no intentar romper el candado de los otros días (tanto xd)",
+       "Prometo pasar a abrir mi ventanita cada día",
+       "Acepto 24 días seguidos de recuerdos, vales y mucho cariño"
+     ],
+     "signButton": "✍️ Firmar y empezar diciembre"
+   },
+   audioLabel:"🎙️ Escucha esto primero amor:",
+   chatReference:"Graba tu saludo de voz y guárdalo exactamente en private/media/dia1-saludo.mp3 (mientras no exista, el reproductor se oculta solo).",
+   message:`Ola mor 🎄
 
-Hoy empieza diciembre y yo empiezo mi misión: darte una sorpresa cada día hasta Nochebuena. No porque lo necesites, sino porque a mí me encanta verte feliz aunque sea a través de una pantalla.
+Ahora sí, por fin empezó diciembre y oficialmente se abre tu calendario. Me dio demasiada emoción armar todo esto pensando en ti, en todo lo que hemos vivido desde agosto y en sacarte una sonrisa cada mañana hasta Nochebuena.
 
-Si querías un calendario de maquillaje y no pude dártelo, este lo hice yo, con lo que tengo: cartas, risas, vales y recuerdos nuestros. Prepárate, nooboo: hay cosas que todavía no sabes (sí, ya sé que eso te desespera 😌).`, imageUrl:"", audioUrl:"" },
+Hoy apenas es el calentamiento amor: cada día trae algo distinto entre recuerdos nuestros del chat, fotos, vales, jueguitos y alguna que otra sorpresa. Ya firmaste el contrato, so nos vemos aquí todos los días bonita. Te amo mucho ❤`, imageUrl:"", audioUrl:"media/dia1-saludo.mp3" },
 
- { day:2, type:"funny", title:"Expediente oficial: la paciencia de Piojo",
-   chatReference:"Texto: 16/9/2026 5:36 p. m. a 5:39 p. m. (los cinco 'Decime' y el 'no sirvo para sorpresas'). Sin multimedia necesaria.",
-   message:`📋 EXPEDIENTE #001
-Sujeto: nooboo, jefa absoluta de la relación.
+ { day:2, type:"funny", title:"Los 5 'Decime'",
+   interactive:{
+     "kind": "chat",
+     "contact": "🌸 Niña ♥️",
+     "header": "16 de septiembre · 5:36 p. m.",
+     "revealMessage": true,
+     "lines": [
+       {"who":"her","time":"5:36 p. m.","text":"Si no me decís, te voy a dejar de hablar"},
+       {"who":"her","time":"5:36 p. m.","text":"Decime"},
+       {"who":"her","time":"5:36 p. m.","text":"Decime"},
+       {"who":"her","time":"5:36 p. m.","text":"Decime"},
+       {"who":"me","time":"5:36 p. m.","text":"Pq te enojas si ya no te falta mucho para saberlo"},
+       {"who":"me","time":"5:36 p. m.","text":"Lit, menos de una hora"},
+       {"who":"her","time":"5:36 p. m.","text":"Decime"},
+       {"who":"her","time":"5:36 p. m.","text":"Pero igual, decime"},
+       {"who":"me","time":"5:36 p. m.","text":"Pues que me pediste? Solo piensa en eso"},
+       {"who":"her","time":"5:37 p. m.","text":"Dinero?"},
+       {"who":"her","time":"5:37 p. m.","text":"Tanto show para una transferencia? JDLALAKAKA NO MENTIRA"},
+       {"who":"me","time":"5:37 p. m.","text":"ª"},
+       {"who":"her","time":"5:37 p. m.","text":"Flores?"}
+     ]
+   },
+   chatReference:"Chat real del 16/9/2026 5:36 p. m. (los cinco 'Decime' y 'Tanto show para una transferencia').",
+   message:`Todavía me da demasiada risa este momento xd no pudiste aguantar ni 40 minutos y me tiraste 5 "Decime" seguidos con amenaza de dejarme de hablar incluida.
 
-Evidencia: 16 de septiembre, 5:36 p. m. Cinco "Decime" seguidos en menos de un minuto, amenaza de dejarme de hablar y cero piedad con la sorpresa de las flores.
-
-Resultado: Piojo sobrevivió, las flores llegaron y tú "no sirves para las sorpresas" (tus palabras).
-
-Conclusión oficial: probar mi paciencia es tu deporte favorito, y yo siempre vuelvo a inscribirme.`, imageUrl:"", audioUrl:"" },
+Y lo mejor fue el "Tanto show para una transferencia?" JAJAJA. Por eso ya sé que no sirves para esperar sorpresas… y por eso este calendario tiene candado por día 😌`, imageUrl:"", audioUrl:"" },
 
  { day:3, type:"romantic", title:"Flores amarillas",
-   interactive:{"kind": "quiz", "q": "Antes de abrir: ¿qué canción suena en la página de girasoles que te hice el 21 de septiembre?", "options": ["Vámonos a Marte – Kevin Kaarl", "Cinderella – Flores Amarillas", "Adore You – Harry Styles"], "answer": 1, "right": "¡Sí! Esa misma 🌻"},
-   chatReference:"Fotos del ramo: 16/9/2026 7:08 p. m., 7:12 p. m. y 7:13 p. m. (Multimedia omitido). Página de girasoles: 21/9/2026 10:28 p. m.",
-   message:`Ese 16 de septiembre no iba a dejar que no recibieras flores amarillas. Estaba feliz de haberlo logrado… aunque tú ya te habías dado cuenta de todo, porque a ti es imposible esconderte una sorpresa.
+   interactive:{"kind": "quiz", "q": "Antes de abrir: que canción suena en la página de girasoles que te hice el 21 de septiembre?", "options": ["Vámonos a Marte – Kevin Kaarl", "Cinderella – Flores Amarillas", "Adore You – Harry Styles"], "answer": 1, "right": "Sii, esa misma 🌻"},
+   chatReference:"Fotos reales del ramo del 16/9 (flores-ramo.jpg y flores-brazos.jpg) + link de la página del 21/9.",
+   images:[
+     {"url":"media/flores-ramo.jpg","caption":"El ramo antes de llegar 🌻"},
+     {"url":"media/flores-brazos.jpg","caption":"Ya contigo (y tu termo de Sanrio al lado)"}
+   ],
+   message:`Ese 16 de septiembre yo no me iba a quedar sin mandarte tus flores amarillas amor. Aunque ya te habías dado cuenta de todo pq contigo es imposible guardar un secreto, me hizo demasiado feliz ver que te gustaron.
 
-Todavía me hace reír que lo primero que preguntaste fue cómo te las ibas a llevar en el bus. Así eres: piensas hasta en cómo cuidar un ramo antes de tenerlo en las manos.
+Todavía me acuerdo que pensé "pensé que era más pequeño el ramo" y pues tal vez tú eres muy pequeña xd y cómo andabas viendo cómo llevártelas en el bus sin que se maltrataran.
 
-Y el 21 de septiembre te hice una página donde las flores explotan al tocarlas. Sigo con ganas de hacerte cosas así.`,
+Y unos días después te hice la página donde explotan girasoles al tocarlos. Si la quieres volver a ver, ahí te dejo el link bonita ❤`,
    link:{ url:"https://rdanielparra.github.io/21Septiembre/", text:"🌻 Volver a ver la página del 21 de septiembre" }, imageUrl:"", audioUrl:"" },
 
- { day:4, type:"coupon", title:"Vale: tú eliges el mapa en Valorant",
-   chatReference:"Referencia: 11/8/2026 1:13 a. m. ('Odio este mapa, no sé cómo pickear acá'). Sin multimedia.",
-   message:`🎮 Este vale te da el poder absoluto de elegir el mapa en Valorant. Y no solo eso: también el agente que Piojo tendrá que jugar.
+ { day:4, type:"coupon", title:"Vale: 1v1 en Skirmish (tú pones mis desventajas)",
+   interactive:{
+     "kind": "picker",
+     "multi": true,
+     "replacesClaim": true,
+     "title": "Elige las desventajas que me vas a poner en el 1v1 🎯",
+     "options": ["Solo Classic", "Solo Sheriff", "Sin habilidades", "Sensibilidad loca", "Jugar sin audio", "Tú eliges mi agente", "Una ronda solo cuchillo"],
+     "allowCustom": true,
+     "customPlaceholder": "O agrega otra desventaja extra…",
+     "button": "🎟️ Retar a Piojo y enviar desventajas",
+     "sentTitle": "RETO DE SKIRMISH ENVIADO",
+     "notifyTitle": "Vale Skirmish 1v1 reclamado"
+   },
+   chatReference:"Vale interactivo de 1v1 en Skirmish donde ella elige tus desventajas. Te llega por ntfy exactamente lo que escoja.",
+   message:`🎮 Vale por un 1v1 en Skirmish en Valorant, pero para hacerlo más divertido (y para que me humilles a gusto) tú eliges todas las desventajas con las que voy a jugar.
 
-Piojo no podrá decir "odio este mapa" (aunque lo piense y le duela el alma).
+Marca abajo lo que quieras ponerme y dale enviar para que me llegue el aviso. Prometo no quejarme… bueno, no mucho :c`, imageUrl:"", audioUrl:"" },
 
-Válido una vez, sin quejas y sin el clásico "es que aquí no sé cómo pickear".`, imageUrl:"", audioUrl:"" },
+ { day:5, type:"romantic", title:"Alerta Amber",
+   interactive:{
+     "kind": "amber",
+     "title": "🚨 ALERTA AMBER ACTIVADA",
+     "subtitle": "Sujeto desaparecida desde la 1:17 p. m. Última señal de vida: ninguna.",
+     "logs": [
+       "1:17 p. m. — Estás viva amor?",
+       "1:17 p. m. — Ola?",
+       "3:48 p. m. — Tas bien?",
+       "4:46 p. m. — Creo que sonare la alerta Amber",
+       "4:46 p. m. — Ya me asusté"
+     ],
+     "button": "Sí estoy viva, ya me levanté ✋",
+     "doneText": "Uf, ya puedo respirar tranquilo amor 😌"
+   },
+   chatReference:"Chat real del 24/10/2026 ('Estás viva amor?', 'Alerta Amber', 'estas comiendo tu gelatina?').",
+   message:`Ese 24 de octubre sí me asusté en serio amor, pasaron horas sin saber de ti y yo ya estaba a nada de sonar la alerta Amber xd
 
- { day:5, type:"romantic", title:"Alerta Amber (me asusté)",
-   chatReference:"Texto: 24/10/2026 1:17 p. m. a 5:17 p. m. ('Estás viva amor?', 'Alerta Amber', 'estás comiendo tu gelatina?'). Fotos: 24/10/2026 4:46 p. m. y 4:56 p. m. (Multimedia omitido).",
-   message:`Ese 24 de octubre desaparecías, y yo mandando mensajes: "¿Estás viva?", "¿Tas bien?", hasta que amenacé con sonar la alerta Amber (sí, exagerado).
+Luego me contaste que tenías fiebre y que ni ganas de comer tenías, y lo único que quería era poder cuidarte ahí en persona en vez de solo preguntarte por mensaje si ya estabas comiendo tu gelatina.
 
-Luego supe que tenías fiebre y que ni ganas de comer tenías. Lo único que quise fue cuidarte desde lejos, con una gelatina por mensaje y un "descansa lo más que puedas".
-
-Siempre estaré a un mensaje, bonita. Y si algún día no contestas, la alerta Amber vuelve a sonar.`, imageUrl:"", audioUrl:"" },
+Siempre que te sientas mal o necesites algo, aquí estoy para ti bonita. Y si algún día vuelves a desaparecer tantas horas, la alerta Amber vuelve a sonar :3`, imageUrl:"", audioUrl:"" },
 
  { day:6, type:"funny", title:"Valorant, edición 'me confunden'",
-   chatReference:"Capturas: 11/8/2026 1:05 a. m., 1:07 a. m. y 1:08 a. m. (Multimedia omitido). También 'la ganamos': 11/8/2026 10:59 p. m.",
-   message:`🎯 Noche del 11 de agosto, 1:05 a. m.
+   interactive:{
+     "kind": "chat",
+     "contact": "🌸 Niña ♥️",
+     "header": "11 de agosto · 1:05 a. m.",
+     "revealMessage": true,
+     "lines": [
+       {"who":"her","time":"1:05 a. m.","text":"me confunden, así juegan los rangos altos?"},
+       {"who":"me","time":"1:05 a. m.","text":"Son platas xd"},
+       {"who":"her","time":"1:05 a. m.","text":"pero son más altos q yo"},
+       {"who":"her","time":"1:09 a. m.","text":"yo llevo 2 kills akska"},
+       {"who":"me","time":"1:09 a. m.","text":"el chamber lleva 4 y es oro 3 xd"},
+       {"who":"her","time":"1:09 a. m.","text":"me hicieron mrd, no pusieron murito pippipi"},
+       {"who":"me","time":"1:13 a. m.","text":"Odio este mapa, no se como pickear nunca aca"},
+       {"who":"her","time":"1:18 a. m.","text":"se me hace yolerejiju la cabeza"},
+       {"who":"her","time":"10:59 p. m.","text":"la ganamos JKASJKA"}
+     ]
+   },
+   chatReference:"Chat real del 11/8/2026 (1:05 a. m. y 10:59 p. m.).",
+   message:`Lo mejor de jugar contigo es que podemos estar sufriendo pq no pusieron murito, pq se te hace "yolerejiju la cabeza" o pq yo ando llorando con el mapa, y aun así me la paso increíble.
 
-Tú: "Yo llevo 2 kills."
-Yo: "El Chamber lleva 4 y es oro 3."
-Tú: "Me hicieron mrd… no pusieron murito, pipipi."
+Y al final esa noche igual terminaron ganando la compe. That's my girl ❤`, imageUrl:"", audioUrl:"" },
 
-Yo, con mi ego eterno y mi odio al doble centinela, perdiendo contigo en equipo y feliz.
+ { day:7, type:"romantic", title:"Quiero estar contigooo...",
+   interactive:{
+     "kind": "meter",
+     "q": "Toca el botón para llenar cuánto quiero estar contigo (referencia al 8 de octubre 👀)",
+     "base": "Quiero estar contig",
+     "target": 10,
+     "button": "💗 Más",
+     "doneText": "∞% — se rompió el medidor amor ❤"
+   },
+   chatReference:"Combina el 'Quiero estar contigoooo...' del 8/10 y el 'soy difícil, déjame / pq me gustaría lo fácil?' del 27/10.",
+   message:`El 8 de octubre te mandé un "Quiero estar contigooooooooooo..." que no terminaba nunca, y el 27 de octubre de madrugada me dijiste "soy difícil, déjame" y te contesté "pq me gustaría lo fácil?".
 
-Esa misma noche, horas después, ganaron la compe. Mi respuesta oficial: "That's my girl."`, imageUrl:"", audioUrl:"" },
+La verdad las dos cosas siguen siendo igual de ciertas mor. Me gustas así como eres, con tu carácter, tus momentos donde me pones a prueba y esos otros donde me sacas una sonrisa de la nada.
 
- { day:7, type:"romantic", title:"Soy difícil",
-   chatReference:"Texto: 27/10/2026 1:01 a. m. a 1:03 a. m. ('soy difícil, déjame' / '¿por qué me gustaría lo fácil?').",
-   message:`Una madrugada me dijiste: "soy difícil, déjame". Y yo te contesté: "¿por qué me gustaría lo fácil?".
+Contigo vale la pena todo amor, y sí: quiero estar contigooooooooooo... ❤`, imageUrl:"", audioUrl:"" },
 
-Sigue siendo verdad. Me gusta tu carácter, que me pongas a prueba, que me digas que no cuando toca y me regales una sonrisa cuando menos lo espero.
+ { day:8, type:"coupon", title:"Vale: Maratón de Nana",
+   interactive:{
+     "kind": "picker",
+     "multi": true,
+     "replacesClaim": true,
+     "title": "Arma nuestro plan de maratón de Nana 🍓🎸",
+     "options": ["Ver 3 capítulos seguidos", "Hasta que nos gane el sueño", "En llamada por Discord", "Con snacks y algo rico de tomar", "Comentando cada escena"],
+     "allowCustom": true,
+     "customPlaceholder": "Qué día quieres que lo hagamos o qué snack llevamos?",
+     "button": "🎟️ Apartar maratón de Nana",
+     "sentTitle": "MARATÓN DE NANA APARTADO",
+     "notifyTitle": "Vale Maratón de Nana reclamado"
+   },
+   chatReference:"Cambiado a maratón de Nana (chat del 16/11: 'quieres que veamos nana en la noche?'). Te avisa por ntfy su plan.",
+   message:`🍓 Vale oficial por una noche (o madrugada) de maratón de Nana juntos.
 
-Lo difícil contigo vale cada intento, amor.`, imageUrl:"", audioUrl:"" },
+Ya sé que andábamos buscando dónde verla bien, así que yo me encargo de tenerla lista, ponemos llamada y nos quedamos viendo capítulos hasta que se nos cierren los ojitos.
 
- { day:8, type:"coupon", title:"Vale: noche de pelis y snacks con temática de Snoopy",
-   chatReference:"Referencia opcional: planes de anime (16/11/2026 7:07 p. m. 'veamos Nana el finde'). Sin multimedia.",
-   message:`🍿 Vale por una noche de pelis y snacks con temática de Snoopy.
-
-Tú eliges la película, los snacks tienen que ser dignos de una navidad cozy y yo llevo la paciencia (la traigo cargada).
-
-Si en medio se cuela un capítulo de anime en Crunchy, el vale se estira sin costo extra.`, imageUrl:"", audioUrl:"" },
+Elige abajo cómo quieres el plan y mándamelo amor :3`, imageUrl:"", audioUrl:"" },
 
  { day:9, type:"funny", title:"Misión secreta: buscar el token",
-   interactive:{"kind": "word", "hint": "Cofre cerrado 🔒 Escribe lo que andábamos buscando en Fortnite.", "hint2": "Es una palabra de 5 letras y casi te cuesta el chat.", "answer": ["token", "el token"]},
-   chatReference:"Texto: 16/11/2026 2:35 p. m. a 2:36 p. m. ('¿te enojas si me toca el token?' / 'Te mato' / 'Te bloqueo desde ahorita').",
-   message:`🔎 FORTNITE · 16 de noviembre, 2:35 p. m.
+   interactive:{"kind": "word", "hint": "Cofre cerrado 🔒 Escribe lo que andábamos buscando en Fortnite.", "hint2": "Son 5 letras y casi me cuesta que me bloquearas xd", "answer": ["token", "el token"]},
+   chatReference:"Chat real del 16/11/2026 2:35 p. m. ('Te enojas si me toca el token?' / 'Te mato' / 'Te bloqueo desde ahorita').",
+   message:`🔎 16 de noviembre, 2:35 p. m.
 
-Yo, inocente: "¿Te enojas si me toca el token?"
+Yo, preguntando bien inocente: "Si juego fornite con unos amigos, te enojas si me toca el token?"
 Tú: "Te mato."
-Tú, otra vez: "Te bloqueo desde ahorita."
-Yo: "¿Qué hago tons? :c"
+Tú un segundo después: "Es más, te bloqueo desde ahorita."
+Yo: "pues que hago tons? :c"
 
-Misión del día: buscar el token.
-Dificultad: no pelearme con la jefa.
-Recompensa: seguir vivo y con acceso a tu chat.
+Sigo pensando que fue una amenaza muy seria xd pero bueno, si algún día me llega a tocar, juro que era para ti amor.`, imageUrl:"", audioUrl:"" },
 
-Spoiler: si lo encuentro, juro que era para ti.`, imageUrl:"", audioUrl:"" },
+ { day:10, type:"romantic", title:"Solo me intereso en mi enamorada",
+   interactive:{
+     "kind": "quiz",
+     "q": "El 9 de noviembre te escribí de la nada preguntando 'Cómo estás?'… cuál fue tu reacción inmediata?",
+     "options": [
+       "Ay qué lindo, solo me viene a saludar",
+       "Que quieres? Que pasó? Que hiciste?",
+       "Seguro quiere que juguemos Valorant"
+     ],
+     "answer": 1,
+     "right": "Literal me interrogaste en 3 segundos xd"
+   },
+   chatReference:"Chat real del 9/11/2026 6:06 p. m. ('Cómo estás?' / 'Que quieres? Que pasó? Que hiciste?' / 'Solo me interesó en mi enamorada' / 'Está raro').",
+   message:`Me dio demasiada risa ese 9 de noviembre cuando solo te escribí "Amor, cómo estás?" y en menos de un minuto ya estabas viendo los Simpson pero toda sospechosa diciéndome "Que quieres? Que pasó? Que hiciste? Por qué tanta preguntadera? Está raro" xd
 
- { day:10, type:"romantic", title:"Nuestras desveladas",
-   interactive:{"kind": "quiz", "q": "El 11 de agosto me dijiste algo sobre las llamadas para dormir… ¿qué fue?", "options": ["Que eran tu plan favorito del mundo", "Que no te gustaban las sleepy calls, tbh", "Que solo las querías los domingos"], "answer": 1, "right": "Y mírate ahora 😌"},
-   chatReference:"Texto: 11/8/2026 11:42 p. m. a 11:47 p. m. ('no me gustan las sleepy calls, tbh'), 18/10/2026 2:13 a. m., 27/10/2026 3:56 a. m. ('a mis 6 am').",
-   message:`El 11 de agosto me dijiste que no te gustaban las sleepy calls, tbh. Mírate ahora: "ya me iré a mimir, se me cierran los ojitos" a las 3 de la mañana y yo diciendo "solo cinco minutitos más".
+Y pues la respuesta sigue siendo la misma que te di esa vez: nada amor, solo me intereso en mi enamorada.
 
-Me encantan nuestras llamadas hasta las tantas, el ruido de tu teclado, tu risa de fondo y esos "¿sigues ahí?".
-
-Y lo que más me gusta es que, aunque se nos cierren los ojitos, ninguno quiere colgar primero.`, imageUrl:"", audioUrl:"" },
+No hace falta que pase algo raro para querer saber cómo estás o qué andas haciendo. Me importa cómo va tu día siempre bonita, aunque te dé risa o te pongas sospechosa :3`, imageUrl:"", audioUrl:"" },
 
  { day:11, type:"romantic", title:"Yo sé",
-   interactive:{"kind": "palette", "title": "Tu paleta de razones 💄 Toca cada color", "empty": "✨ elige uno", "items": [{"color": "#f4b6c2", "name": "Rosa palo", "text": "Tu risa, que se me queda en la cabeza todo el día."}, {"color": "#c1385a", "name": "Rojo cereza", "text": "Que mandes en todo y aun así me dejes ser Piojo."}, {"color": "#e8c39e", "name": "Dorado", "text": "Tus flores: las amarillas y las que todavía te debo."}, {"color": "#d9bff0", "name": "Lila", "text": "Nuestras desveladas, aunque se nos cierren los ojitos."}, {"color": "#e9c9b8", "name": "Nude", "text": "Que seas tan tú, con maquillaje o sin nada."}, {"color": "#ff9f8a", "name": "Coral", "text": "Que seas tan curiosa que no puedes esperar ni un día."}]},
-   chatReference:"Texto: 8/10/2026 11:02 p. m. ('Yo sé, descansa'), 9/10/2026 10:05 p. m. ('Yo sé'), 21/11/2026 12:16 a. m. ('Yo también animal').",
-   message:`Hay algo que hago todos los días: decirte "te amo". Y hay algo que haces tú: contestar "yo sé", como toda una jefa. 😌
+   interactive:{"kind": "palette", "title": "Tu paleta de razones 💄 Toca cada color", "empty": "✨ elige un tono", "items": [{"color": "#f4b6c2", "name": "Rosa palo", "text": "Tu risa, que hasta escrita me saca una sonrisa."}, {"color": "#c1385a", "name": "Rojo cereza", "text": "Que me contestes 'yo sé' cada vez que te digo te amo."}, {"color": "#e8c39e", "name": "Dorado", "text": "Tus ojos grandes y lo preciosa que te ves siempre."}, {"color": "#d9bff0", "name": "Lila", "text": "Cuando nos ponemos a platicar de cualquier cosa y se nos pasa volando el tiempo."}, {"color": "#e9c9b8", "name": "Nude", "text": "Lo natural y tú misma que eres conmigo siempre."}, {"color": "#ff9f8a", "name": "Coral", "text": "Lo desesperada y curiosa que eres con las sorpresas xd"}]},
+   chatReference:"Chat real del 8/10 ('Yo sé, descansa'), 9/10 ('Yo sé') y 21/11 ('Yo también animal').",
+   message:`Hay una costumbre nuestra que me encanta: yo diciéndote "te amo" a cada rato, y tú respondiendo bien segura "yo sé" (o a veces un romántico "yo también animal" xd).
 
-Me encanta. Porque detrás de ese "yo sé" hay una niña que sabe que la quiero, y que me quiere de vuelta aunque a veces lo disfrace de "más te vale".
+La verdad me encanta pq sé que detrás de ese "yo sé" sí sientes cuánto te quiero, y que tú también me quieres un montón aunque a veces te hagas la ruda.
 
-Así que hoy toca otra vez: te amo, amor. Y no hace falta que contestes. Ya sé tu respuesta.`, imageUrl:"", audioUrl:"" },
+Así que hoy toca otra vez: te amo mucho amor ❤ y ya sé qué vas a responder.`, imageUrl:"", audioUrl:"" },
 
- { day:12, type:"coupon", title:"Vale: ganar una discusión automáticamente",
-   chatReference:"Sin multimedia. Chiste interno: ella manda en las peleas.",
-   message:`⚖️ Vale para ganar una discusión automáticamente (aunque ya mandes siempre).
+ { day:12, type:"coupon", title:"Vale: ganar una discusión (y dueña de mi quincena)",
+   interactive:{
+     "kind": "runaway",
+     "q": "Antes de desbloquear tu vale… dime la verdad: me amas?",
+     "yes": "Sí, obvio ❤",
+     "no": "No",
+     "taunts": [
+       "Ese botón no sirve amor 😌",
+       "Ni lo intentes xd",
+       "No soy robot sin emociones :c",
+       "Duele cuando me dices no :c",
+       "Ya pícale al sí bonita"
+     ],
+     "right": "Yo sabía 😍 (nunca dudé)"
+   },
+   chatReference:"Pregunta '¿Me amas?' con botón No que huye + referencia real del 21/11 ('Dueña de mi quincena' / 'Pagarme el Spotify y Nitro no es darme tu quincena').",
+   message:`⚖️ Vale para ganar una discusión automáticamente (aunque seamos honestos, casi siempre ganas igual).
 
-Instrucciones: al empezar, di "canjeo el vale". Piojo pondrá cara de derrota digna, dirá "tienes razón" y fingirá que no lo tenía planeado.
+Me dio demasiada risa esa madrugada del 21 de noviembre cuando te puse "Dueña de mi quincena" y me saliste con que "pagarme el Spotify y Nitro no es darme tu quincena" xd así que aquí va un vale oficial con cero excusas de mi parte.
 
-Válido una vez. No aplica si Piojo realmente tiene razón (broma, sí aplica).`, imageUrl:"", audioUrl:"" },
+Cuando quieras usarlo solo me avisas y acepto mi derrota con dignidad :3`, imageUrl:"", audioUrl:"" },
 
  { day:13, type:"romantic", title:"Tu risa",
-   interactive:{"kind": "scratch", "label": "Raspa para escuchar tu risa 😂"},
-   chatReference:"Audios/videos con risa: 19/11/2026 12:29 a. m. (Video note omitted), 10/11/2026 7:46 a. m. (Video note omitted), 16/11/2026 8:29 a. m. (Video note omitted).",
-   message:`Me encanta cómo te ríes. Aunque sea escrita, un "JDLAKAJA" tuyo ya me contagia la sonrisa; por llamada es peor: no puedo estar serio ni aunque quiera.
+   interactive:{"kind": "scratch", "label": "Raspa aquí bonita 😂"},
+   chatReference:"Corregido para no prometer audio inexistente. Si luego quieres agregar una nota de voz de su risa, ponla en audioUrl.",
+   message:`En serio me encanta cómo te ríes amor. Hasta cuando es por texto y mandas un "JDLAKAJA" ya me da risa a mí también, y en llamada es peor pq me la pegas aunque esté intentando ponerme serio.
 
-Tu risa es de las que se pegan: empiezas tú y terminamos los dos sin saber de qué. Si pudiera guardar un sonido para siempre, sería ese.
+Es de mis sonidos favoritos en el mundo, sin exagerar. Me hace el día entero escucharte reírte conmigo (y a veces de mí, que también cuenta xd).
 
-Gracias por reírte conmigo, babe (y de mí, que también cuenta).`, imageUrl:"", audioUrl:"" },
+Nunca dejes de reírte así babe ❤`, imageUrl:"", audioUrl:"" },
 
- { day:14, type:"funny", title:"Piojo, tu bloc de notas oficial",
-   interactive:{"kind":"game","game":"heladeria"},
-   chatReference:"Texto: 29/9/2026 7:36 a. m. a 10:06 a. m. ('2 objetivos smart', 'bloc de notas', 'Canadá'). Capturas: 29/9/2026 9:55 a. m. (Multimedia omitido).",
-   message:`📝 29 de septiembre, 7:36 a. m.: te mando "2 objetivos smart" sin contexto.
-Tú: "¿Y tengo cara de ser bloc de notas o qué?"
-Mi defensa: "Eras el chat más cercano que tenía."
+ { day:14, type:"funny", title:"Tu bloc de notas oficial",
+   interactive:{
+     "kind": "chat",
+     "contact": "🌸 Niña ♥️",
+     "header": "29 de septiembre · 7:36 a. m.",
+     "revealMessage": true,
+     "lines": [
+       {"who":"me","time":"7:36 a. m.","text":"2 objetivos smart"},
+       {"who":"her","time":"9:04 a. m.","text":"?"},
+       {"who":"me","time":"9:09 a. m.","text":"Cosas de tarea"},
+       {"who":"her","time":"9:55 a. m.","text":"Y tengo cara de ser bloc de notas o q"},
+       {"who":"me","time":"10:02 a. m.","text":"Eras el chat más cercano que tenia :c"},
+       {"who":"me","time":"10:03 a. m.","text":"Amooorrrr sácame de la uni, tengo sueño"},
+       {"who":"her","time":"10:03 a. m.","text":"A mi del trabajo, gracias de antemano"},
+       {"who":"me","time":"10:05 a. m.","text":"Amonos a Canadá"},
+       {"who":"her","time":"10:05 a. m.","text":"Para q"},
+       {"who":"me","time":"10:05 a. m.","text":"Pa jugar hockey y ver las cataratas. Me gusta el awa"}
+     ]
+   },
+   chatReference:"Chat real del 29/9/2026 ('2 objetivos smart', 'bloc de notas', 'Amonos a Canadá', 'Me gusta el awa').",
+   message:`Perdón por usarte de bloc de notas ese día amor xd es que lit siempre eres el primer chat que tengo abierto.
 
-Ese mismo día:
-Yo: "Sácame de la uni."
-Tú: "A mí del trabajo."
-Yo: "Vámonos a Canadá, a jugar hockey y a ver las cataratas."
+Y pues el plan de escaparnos de la uni y del trabajo para irnos a Canadá a jugar hockey (malísimo) y ver las cataratas sigue en pie. A mí me gusta el awa y tú eres mi compañera favorita para cualquier locura.`, imageUrl:"", audioUrl:"" },
 
-La oferta sigue en pie. Tú pones el abrigo, yo pongo el hockey (malísimo).`, imageUrl:"", audioUrl:"" },
+ { day:15, type:"coupon", title:"Vale: un deseo sin quejas",
+   interactive:{
+     "kind": "picker",
+     "multi": false,
+     "replacesClaim": true,
+     "title": "Escribe o elige tu deseo ✨",
+     "options": ["Una noche jugando lo que yo diga", "Ver una peli que yo elija", "Una llamada larga poniéndonos al día", "Que me ayudes con algo de la uni/trabajo"],
+     "allowCustom": true,
+     "customPlaceholder": "O escribe aquí exactamente lo que quieres pedir…",
+     "button": "🧞 Pedir mi deseo",
+     "sentTitle": "DESEO RECIBIDO",
+     "notifyTitle": "Pidió su deseo del día 15"
+   },
+   chatReference:"Vale interactivo: lo que escriba o elija aquí te llega directo a ntfy.",
+   message:`🧞 Vale por un deseo sin quejas de mi parte.
 
- { day:15, type:"coupon", title:"Vale: un deseo sin quejas de Piojo",
-   chatReference:"Sin multimedia. Chiste interno: su 'dame chance'.",
-   message:`🧞 Vale por un deseo sin quejas de Piojo.
-
-Pide lo que quieras (razonable… o no tanto). Piojo lo cumplirá sin "¿es en serio?", sin "dame chance" y sin hacerse el dormido.
-
-Limitaciones: ninguna que no puedas convencerme de ignorar.`, imageUrl:"", audioUrl:"" },
+Puedes elegir una de las ideas de abajo o escribir lo que tú quieras en el cuadrito. Me va a llegar directo al celular y prometo cumplirlo sin hacerme el loco ni decir "dame chance" xd`, imageUrl:"", audioUrl:"" },
 
  { day:16, type:"romantic", title:"Mi plantita",
-   interactive:{"kind": "word", "hint": "Cofre cerrado 🔒 ¿Qué dijiste una mañana que eras, y que requería atención? 🌱", "hint2": "Empieza con p y termina con 'ita'.", "answer": ["plantita", "una plantita", "soy una plantita"]},
-   chatReference:"Texto: 10/11/2026 9:19 a. m. a 9:20 a. m. ('Ven y duerme en mi pecho', 'Soy una plantita, requiero atención'). Foto: 9:19 a. m. y 9:20 a. m. (Multimedia omitido).",
-   message:`Una mañana me escribiste: "soy una plantita, requiero atención".
+   interactive:{
+     "kind": "plant",
+     "quote": "“Soy una plantita, requiero atención” — tú, 10 de noviembre 🌱",
+     "stages": [
+       "🌱 Semillita esperando que despiertes…",
+       "🌿 Ya le salió hojita con el primer cariño",
+       "🪴 Creciendo pq sí le haces caso",
+       "🌷 Un poquito más de atención amor…",
+       "🌸 ¡Plantita consentida y feliz!"
+     ],
+     "button": "💧 Darle atención"
+   },
+   chatReference:"Referencia directa al 10/11/2026 ('Ven y duerme en mi pecho', 'Levántateeeeeeee y háblame', 'Soy una plantita, requiero atención').",
+   message:`Me dio demasiada ternura esa mañana del 10 de noviembre cuando me escribiste "Ven y duerme en mi pecho… Levántateeeeeeee y háblame… Soy una plantita, requiero atención".
 
-Aquí hay atención de sobra, nooboo. Este día es solo para regarte de cariño: un abrazo largo, palabras bonitas y una promesa. Aunque me gane el sueño (casi siempre me gana), voy a levantarme a contestarte.
+Aquí tienes toda mi atención mor. Aunque a veces me gane el sueño (casi siempre me gana :c), siempre voy a querer cuidarte, escucharte y consentirte.
 
-Y sí: ven y duerme en mi pecho cuando quieras. Ahí tienes lugar reservado.`, imageUrl:"", audioUrl:"" },
+Y sí: ven y duerme en mi pecho cuando quieras bonita, ahí siempre tienes tu lugar ❤`, imageUrl:"", audioUrl:"" },
 
  { day:17, type:"funny", title:"Ingeniera del apagar y encender",
-   chatReference:"Capturas: 19/10/2026 11:38 a. m. y 11:45 a. m. (Multimedia omitido). Texto: 19/10/2026 6:02 p. m. y 23/11/2026 11:19 a. m. a 1:31 p. m.",
-   message:`💻 Día de auditoría: el escáner congelado y la laptop trabada. Tú: "Ya pude. Soy pro."
+   interactive:{
+     "kind": "fix",
+     "error": "⚠️ ERROR: Escáner congelado / plataforma caída",
+     "steps": ["🔌 Apagar y prender", "👊 Darle un leve golpe", "🧹 Limpiar caché"],
+     "replies": [
+       "Sigue trabado… va ganando el escáner 😅",
+       "Casi… un poquito más de ingeniería avanzada",
+       "✅ ¡Ya pude! Soy pro 💻"
+     ]
+   },
+   chatReference:"Foto real del escáner del 19/10 (media/escaner.jpg) + chat del 19/10 y 23/11 (caché).",
+   imageUrl:"media/escaner.jpg",
+   message:`Todavía me acuerdo de tu pelea a muerte contra el escáner del trabajo y yo dándote mis dos únicas soluciones de ingeniero: "apágalo y préndelo" o "dale un leve golpe" xd
 
-Mi diagnóstico de ingeniero experto: apágalo y préndelo, o dale un leve golpe. Dos soluciones oficiales y cero títulos.
+Y al ratito me mandas "Ya pude, soy pro". En serio eres una crack, máquina, fiera, mastodonte. Hasta el día que se cayó la plataforma del trabajo y al final era el caché… siempre la sacas adelante.
 
-Después la plataforma de tu trabajo se cayó y estuve "con ingenieros hablándolo". La solución final fue el caché.
+Si alguna vez vuelve a fallar algo, soporte técnico de Piojo incluido gratis (tarifa: abrazos).`, audioUrl:"" },
 
-Veredicto: eres una crack, una fiera, un mastodonte. Y si el ing te falla, Piojo se ofrece como soporte técnico remoto. Tarifa: abrazos.`, imageUrl:"", audioUrl:"" },
+ { day:18, type:"funny", title:"La Heladería de mi niña",
+   interactive:{"kind":"game","game":"heladeria"},
+   chatReference:"Reemplaza el vale de flores por el minijuego de La Heladería (que antes estaba en el día 14).",
+   message:`🍦 Como ahorita está difícil escaparnos a comer helado juntos, te preparé tu propia heladería aquí para que te entretengas un rato amor.
 
- { day:18, type:"coupon", title:"Vale: flores a pedido",
-   chatReference:"Texto: 21/11/2026 12:45 a. m. ('Si me das flores te mando un beso') y 18/10/2026 4:26 p. m. a 4:31 p. m. (naturales o limpiapipas).",
-   message:`💐 Un día dijiste: "si me das flores te mando un beso". Piojo tomó nota.
-
-Este vale te da un ramo a pedido: lirios, girasoles o lo que se te antoje. Naturales, de limpiapipas o de crochet, como tú prefieras.
-
-Lo del beso queda a tu criterio, jefa.`, imageUrl:"", audioUrl:"" },
+Te toca atender clientes (ojo con el último cliente 👀), armar bien los pedidos, tostar los malvaviscos sin quemarlos y ver cuántos puntos sacas. A ver si rompes tu propio récord bonita :3`, imageUrl:"", audioUrl:"" },
 
  { day:19, type:"romantic", title:"Sin palabras",
-   interactive:{"kind": "timeline", "title": "Cosas que no se me olvidan", "items": [{"date": "16 de septiembre", "text": "El ramo de flores amarillas 🌻"}, {"date": "21 de septiembre", "text": "La página donde las flores explotan"}, {"date": "16 de octubre", "text": "Un poema"}, {"date": "18-19 de octubre", "text": "Los lirios"}, {"date": "24 de octubre", "text": "Alerta Amber (me asusté)"}, {"date": "3 de noviembre", "text": "Un mensaje largo y unas fotos"}, {"date": "Hoy", "text": "Y todavía falta lo mejor 💗"}]},
-   chatReference:"Fotos: 3/11/2026 4:51 p. m. y 5:00 p. m. (Multimedia omitido). Texto largo: 3/11/2026 6:13 p. m. Poema: 16/10/2026 9:36 a. m. (fotos 9:25 a. m. y 9:26 a. m.).",
-   message:`El 3 de noviembre te escribí "estoy sin palabras". Y luego, aun así, me salieron un montón.
+   interactive:{"kind": "timeline", "title": "Momentos que no se me olvidan", "items": [{"date": "3 de agosto", "text": "El primer día de nuestro chat"}, {"date": "16 de septiembre", "text": "El ramo de flores amarillas 🌻"}, {"date": "21 de septiembre", "text": "La página de girasoles"}, {"date": "16 de octubre", "text": "El poema de la joya más hermosa de Nicaragua"}, {"date": "18-19 de octubre", "text": "Abeja, colibrí y lirios 🌸"}, {"date": "24 de octubre", "text": "Alerta Amber (me asusté en serio)"}, {"date": "3 de noviembre", "text": "Me dejaste sin palabras"}, {"date": "Hoy", "text": "Y todo lo que todavía nos falta juntos ❤"}]},
+   chatReference:"Fotos reales enderezadas del 16/10 (sin-palabras-1.jpg) y 3/11 (sin-palabras-2.jpg) + poema real del 16/10 y texto del 3/11.",
+   images:[
+     {"url":"media/sin-palabras-1.jpg","caption":"16 de octubre · preciosísima 😍"},
+     {"url":"media/sin-palabras-2.jpg","caption":"3 de noviembre · cuando me dejaste sin palabras"}
+   ],
+   message:`El 16 de octubre te escribí que verte se siente más bonito que el sol del invierno, que eres más hermosa que un ramo de gerberas y lirios dorados, la joya más hermosa de toda Nicaragua.
 
-Tus ojos grandes y brillantes, tu carita, tu cabello tan bonito, esa forma en que te ves aunque no te lo creas. Verte se siente más bonito que el sol de invierno.
+Y el 3 de noviembre me mandaste foto y lit solo pude poner "Wow... pera, estoy sin palabras", antes de soltarte todo lo que pienso de ti: tus ojos tan grandes y brillantes, tu carita, tu cabello, todo.
 
-Hoy lo repito sin pena: eres lo más hermoso que me ha pasado, amor. Y todavía me quedo sin palabras.`, imageUrl:"", audioUrl:"" },
+No importa cuántas veces te vea amor, siempre me sigues dejando igual de bobo. Eres lo más hermoso que me ha pasado babe ❤`, imageUrl:"", audioUrl:"" },
 
  { day:20, type:"coupon", title:"Vale: un detalle de Keroppi (o Sanrio)",
-   chatReference:"Texto: 14/8/2026 4:24 p. m. a 6:33 p. m. (la tienda que nos dejó en visto; 'Sanrio y cosas bonitas y rosadas'). 4/11/2026 3:23 p. m. (Keroppi, Multimedia omitido) y 5:01 p. m.",
-   message:`🐸 El 14 de agosto te pregunté tus gustos y me dijiste: "personajes de Sanrio y cosas bonitas y rosadas". Lo anoté con letras doradas.
+   interactive:{
+     "kind": "picker",
+     "multi": false,
+     "replacesClaim": true,
+     "title": "Elige qué personaje quieres para tu detalle 🎀",
+     "options": ["Keroppi 🐸", "Hello Kitty 🎀", "Pompompurin 🍮", "Cinnamoroll ☁️", "Kuromi 🖤", "My Melody 🌷"],
+     "allowCustom": true,
+     "customPlaceholder": "O dime qué cosita te gustaría (llavero, peluche, etc.)…",
+     "button": "🎟️ Elegir mi personaje Sanrio",
+     "sentTitle": "DETALLE SANRIO ELEGIDO",
+     "notifyTitle": "Vale Sanrio reclamado"
+   },
+   chatReference:"Galería real: keroppi.jpg (4/11), sanrio-corona.jpg (17/11) y pompompurin.jpg (9/9).",
+   images:[
+     {"url":"media/keroppi.jpg","caption":"Keroppiiii 🐸"},
+     {"url":"media/sanrio-corona.jpg","caption":"Tu coronita de Hello Kitty 🎀"},
+     {"url":"media/pompompurin.jpg","caption":"El Pompompurin bonito"}
+   ],
+   message:`🐸 Desde el 14 de agosto que te pregunté qué cosas te gustaban y me dijiste "personajes de Sanrio y cosas bonitas y rosadas", lo dejé bien anotado amor.
 
-Aquella vez la tienda me dejó en visto (pésimo servicio, cero estrellas). Este vale repara el daño: un detalle de Keroppi, o del personaje de Sanrio que tú elijas.
+Aquella vez la tienda nos dejó en visto (pésimo servicio), así que este vale es para compensarlo: un detalle de Keroppi o del personaje de Sanrio que tú elijas aquí abajo. Cuando nos veamos o apenas pueda, es tuyo bonita ❤`, imageUrl:"", audioUrl:"" },
 
-Válido cuando Piojo cobre y la vida de adulto lo permita, pero con muchísimo amor.`, imageUrl:"", audioUrl:"" },
+ { day:21, type:"coupon", title:"Vale: una canción con guitarra",
+   interactive:{
+     "kind": "picker",
+     "multi": false,
+     "replacesClaim": true,
+     "title": "Qué canción quieres que te toque en guitarra? 🎸",
+     "options": ["Te amo y más – El Libro de la Vida", "Vámonos a Marte – Kevin Kaarl", "Te quiero tanto – Kevin Kaarl", "Adore You – Harry Styles"],
+     "allowCustom": true,
+     "customPlaceholder": "O escribe cualquier otra canción que te guste…",
+     "button": "🎸 Pedir mi canción",
+     "sentTitle": "CANCIÓN PEDIDA",
+     "notifyTitle": "Pidió canción en guitarra (Día 21)"
+   },
+   chatReference:"Cuando grabes 'Te amo y más' (El Libro de la Vida), guárdala en private/media/te-amo-y-mas.mp3 y pon audioUrl: 'media/te-amo-y-mas.mp3' aquí o en el día 23.",
+   message:`🎸 Vale por una canción tocada con mi guitarra, dedicada solo para ti amor.
 
- { day:21, type:"coupon", title:"Vale: una canción con guitarra a tu elección",
-   chatReference:"No viene del chat. Graba una nota de voz o un video corto tocando y ponlo en audioUrl (por ejemplo media/guitarra.mp3).",
-   message:`🎸 Vale por una canción tocada con mi guitarra, la que tú pidas.
+Ya te he cantado "Vámonos a Marte" y "Te quiero tanto" de Kevin Kaarl, y he estado practicando "Te amo y más" del Libro de la Vida pensando en ti.
 
-Ya te he cantado "Vámonos a Marte" y "Te quiero tanto" de Kevin Kaarl. Este vale es para que elijas la siguiente.
-
-Prometo afinar antes (mucho, aunque no garantizo nada).`, imageUrl:"", audioUrl:"" },
+Aquí abajo puedes elegir esa o pedirme otra que quieras escuchar. Prometo afinar bien antes (o al menos intentarlo xd) ❤`, imageUrl:"", audioUrl:"" },
 
  { day:22, type:"romantic", title:"Flores efímeras",
-   chatReference:"Texto: 18/10/2026 4:26 p. m. a 4:36 p. m. Fotos: 18/10/2026 4:35 p. m. y 4:36 p. m.; lirios 19/10/2026 6:04 p. m. (Multimedia omitido).",
-   message:`Una tarde discutimos (con cariño) si eran mejores las flores eternas o las naturales. Yo defendí que las naturales son bonitas porque así nacieron, y que son efímeras, lo que nos hace apreciar su belleza.
+   interactive:{"kind": "scratch", "label": "Raspa para recordar qué eras en otra vida 🌸"},
+   chatReference:"Galería real del 18-19/10: abeja.jpg ('Yo era así'), colibri.jpg ('O así') y lirios.jpg.",
+   images:[
+     {"url":"media/abeja.jpg","caption":"“Yo era así” 🐝"},
+     {"url":"media/colibri.jpg","caption":"“O así” 🐦"},
+     {"url":"media/lirios.jpg","caption":"Los lirios bonitos del 19 de oct 🌸"}
+   ],
+   message:`Me encantó esa plática del 18 de octubre sobre flores naturales vs flores eternas. Yo te dije que las naturales son bonitas pq así nacieron y pq son efímeras, lo que nos hace apreciarlas todavía más.
 
-Me dijiste que en otra vida fuiste abeja o colibrí. Yo te contesté que fuiste la más hermosa de todas, y lo sostengo.
+Y ahí saliste con que en otra vida fuiste una abeja o un colibrí pq te gustan demasiado las flores, y me mandaste estas fotos diciendo "yo era así" y "o así".
 
-Contigo lo siento al revés: bonito como lo natural, pero con raíces de las que no se secan.`, imageUrl:"", audioUrl:"" },
+Yo sigo diciendo lo mismo que te puse ese día: fuiste la abeja más hermosa de todas o la colibrí más linda del mundo, toda bonita y cute ❤`, imageUrl:"", audioUrl:"" },
 
- { day:23, type:"romantic", title:"Vámonos a Marte",
-   chatReference:"Texto: 21/11/2026 12:24 a. m. a 1:41 a. m. ('Daría lo que fuera por poder estar ahí a tu lado'). Graba una nota de voz o video tocando 'Vámonos a Marte' o 'Te quiero tanto' y pónlo en audioUrl.",
-   message:`A veces agarro mi guitarra y toco "Vámonos a Marte" y "Te quiero tanto", las mismas que te he cantado. No soy músico: solo alguien que quiere que sepas lo que siente cuando no encuentra otras palabras.
+ { day:23, type:"romantic", title:"Aunque estemos lejos",
+   interactive:{
+     "kind": "chat",
+     "contact": "🌸 Niña ♥️",
+     "header": "21 de noviembre · madrugada",
+     "revealMessage": true,
+     "lines": [
+       {"who":"me","time":"12:26 a. m.","text":"Daria lo que fuera por poder estar ahí a tu lado"},
+       {"who":"me","time":"1:53 a. m.","text":"Descansa amor de mi vida"},
+       {"who":"me","time":"1:53 a. m.","text":"Razón de mi existencia"},
+       {"who":"me","time":"2:00 a. m.","text":"Cómo me gustas lpm"},
+       {"who":"me","time":"2:00 a. m.","text":"Aunque no terminaría de dártelo todo en esta vida"},
+       {"who":"her","time":"2:01 a. m.","text":"Ay que bonito"}
+     ]
+   },
+   chatReference:"Chat real del 21/11/2026. Si grabas 'Te amo y más' en guitarra, también queda perfecto poner audioUrl: 'media/te-amo-y-mas.mp3' en este día.",
+   message:`A veces agarro la guitarra y me pongo a tocar "Vámonos a Marte", "Te quiero tanto" o "Te amo y más" pensando en ti. No soy músico ni nada, solo es mi forma de decirte lo que siento cuando las palabras se me quedan cortas.
 
-Una madrugada te escribí: "daría lo que fuera por poder estar ahí a tu lado". Lo sigo diciendo en serio. Aunque sea para ver una peli en silencio, o para que me mandes a callar con un "cálmate".
+Esa madrugada del 21 de noviembre te puse que daría lo que fuera por estar ahí a tu lado, y lo sigo diciendo completamente en serio amor. Aunque sea solo para ver algo juntos, reírnos de cualquier tontería o estar en silencio.
 
-Mientras llega ese día, nuestras pantallas hacen el trabajo. Y mi lugar favorito sigue teniendo tu nombre.`, imageUrl:"", audioUrl:"" },
+Mientras llega ese día, aquí sigo contigo a un mensaje de distancia siempre bonita ❤`, imageUrl:"", audioUrl:"" },
 
  { day:24, type:"romantic", title:"Nochebuena",
    interactive:{"kind": "layers", "button": "Sigue ♥"},
-   chatReference:"Texto: 9/11/2026 12:17 a. m. ('TEY AAAMOOPR' transmitiendo), 7/11/2026 1:59 a. m. ('Adore You'), 27/10/2026 6:01 p. m., 21/11/2026 2:00 a. m., 23/11/2026 8:22 p. m. Foto final sugerida: la que más te guste de ustedes dos.",
-   message:`Feliz Nochebuena, amor 🎄
+   chatReference:"Cierre de Nochebuena con citas reales del chat (9/11 'TEY AAAMOOPR', 7/11 'Adore You', 16/10 'la joya más hermosa de toda Nicaragua'). Foto: media/dani.jpg (cámbiala si prefieres otra).",
+   imageUrl:"media/dani.jpg",
+   message:`Feliz Nochebuena amor 🎄❤
 
-Quise regalarte un calendario de adviento de maquillaje y no pude, así que hice uno con lo único que me sobra: tiempo pensando en ti.
+Llegaste hasta el día 24 (sin romper el candado, o bueno, casi xd). Como no pude darte un calendario de adviento de maquillaje, quise hacerte este con lo que sí tenía a mano: tiempo pensando en ti y un pedacito de todo lo que hemos vivido desde agosto.
 
-Me puse a contar en nuestro chat, desde el 3 de agosto. Te escribí "te amo" al menos 42 veces, "amor" más de 100 y te dije preciosa, hermosa o bonita casi 40. Y eso sin contar lo que se me queda en las llamadas.
+Me puse a revisar nuestro chat desde el 3 de agosto y no tienes idea de cuántas veces te he dicho "te amo", "amor", "bonita", "preciosa" y "hermosa"… y eso sin contar todo lo que nos decimos en las llamadas de madrugada.
 
-Te escribí que me pareces hermosa siempre, "no importa el estilo, forma o como te veas". Que eres la mujer que amo y que quiero darte todo lo que te mereces, aunque no terminaría de dártelo todo en esta vida. Que Adore You refleja muy bien mi forma de amarte. Y que siempre estaré a un mensaje.
+Te dije una vez que Adore You refleja muy bien mi forma de amarte, y que aunque quisiera no terminaría de darte todo lo que te mereces en esta vida. Me encantas siempre, no importa cómo te veas ni el día que sea.
 
-Tú me lo dijiste a tu manera: con tus "tqm", con tu "yo también, animal" y aquella vez que me gritaste "te amo" transmitiendo en Valorant, para que yo supiera.
+Y tú me lo demuestras a tu manera: con tus "yo sé", con tus "yo también animal" y esa noche jugando Valorant donde me gritaste "TEY AAAMOOPR" transmitiendo para que ya supiera.
 
-Te amo por tu risa, por ser difícil, por probar mi paciencia, por tus flores, por cómo te ríes de mí y conmigo, por las noches en que se nos olvida dormir. Tú mandas en todo, bonita. Menos en esto: que te amo. Ahí mando yo.
+Gracias por tu risa, por ser así de auténtica, por probar mi paciencia, por desvelarte conmigo y por hacerme tan feliz. En casi todo mandas tú mor… menos en cuánto te amo, ahí sí no me ganas.
 
-Y sé que vas a contestar "yo sé". 💗
+Y ya sé que vas a decir "yo sé" ❤
 
-Feliz Navidad, la joya más hermosa de toda Nicaragua.`, imageUrl:"", audioUrl:"" }
+Feliz Navidad, la joya más hermosa de toda Nicaragua.`, audioUrl:"" }
 ];
-
