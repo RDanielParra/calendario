@@ -433,8 +433,8 @@ Mientras llega ese día, aquí sigo contigo a un mensaje de distancia siempre bo
 
  { day:24, type:"romantic", title:"Nochebuena",
    interactive:{"kind": "layers", "button": "Sigue ♥"},
-   chatReference:"Cierre de Nochebuena con citas reales del chat (9/11 'TEY AAAMOOPR', 7/11 'Adore You', 16/10 'la joya más hermosa de toda Nicaragua'). Foto: media/dani.jpg (cámbiala si prefieres otra).",
-   imageUrl:"media/dani.jpg",
+   chatReference:"Cierre de Nochebuena con citas reales del chat (9/11 'TEY AAAMOOPR', 7/11 'Adore You', 16/10 'la joya más hermosa de toda Nicaragua'). Foto: media/dani-anielka-navidad.jpg.",
+   imageUrl:"media/dani-anielka-navidad.jpg",
    message:`Feliz Nochebuena amor 🎄❤
 
 Llegaste hasta el día 24 (sin romper el candado, o bueno, casi xd). Como no pude darte un calendario de adviento de maquillaje, quise hacerte este con lo que sí tenía a mano: tiempo pensando en ti y un pedacito de todo lo que hemos vivido desde agosto.
