@@ -424,12 +424,49 @@ Yo sigo diciendo lo mismo que te puse ese día: fuiste la abeja más hermosa de 
        {"who":"her","time":"2:01 a. m.","text":"Ay que bonito"}
      ]
    },
-   chatReference:"Chat real del 21/11/2026. Si grabas 'Te amo y más' en guitarra, también queda perfecto poner audioUrl: 'media/te-amo-y-mas.mp3' en este día.",
+   audioLabel:"Te amo y más",
+   audioSub:"Mi cover hecho con todo mi amor",
+   audioStyle:"love",
+   audioLyrics:[
+     {"t":0.0,"txt":"Guitarra para ti..."},
+     {"t":6.5,"txt":"Te amo y más"},
+     {"t":10.6,"txt":"De lo que puedes imaginar"},
+     {"t":13.8,"txt":"Te amo además"},
+     {"t":17.5,"txt":"Como nunca nadie jamás lo hará"},
+     {"t":21.0,"txt":"En esta canción va mi corazón"},
+     {"t":26.8,"txt":"Amor más que amor es el nuestro"},
+     {"t":30.8,"txt":"Y te lo vengo a dar"},
+     {"t":34.8,"txt":"Te miro y más"},
+     {"t":38.2,"txt":"Y más y más te quiero mirar"},
+     {"t":42.0,"txt":"Te amo y sabrás"},
+     {"t":45.4,"txt":"Puro sentimiento y no hay nada más"},
+     {"t":49.0,"txt":"Y sueño llegar a tu alma tocar"},
+     {"t":54.6,"txt":"Amor más que amor es el nuestro"},
+     {"t":58.2,"txt":"Y te lo vengo a dar"},
+     {"t":62.2,"txt":"Ruego a Dios tenerte a mi lado"},
+     {"t":68.5,"txt":"Y entonces poderte abrazar"},
+     {"t":75.8,"txt":"Si no estás aquí algo falta"},
+     {"t":81.8,"txt":"Yo por ti pelearé hasta el final"},
+     {"t":90.2,"txt":"Solo para ti, bonita..."},
+     {"t":104.0,"txt":"Y sueño llegar a tu alma tocar"},
+     {"t":111.2,"txt":"Amor más que amor es el nuestro"},
+     {"t":114.8,"txt":"Y te lo vengo a dar"},
+     {"t":118.0,"txt":"Te amo y más"},
+     {"t":124.8,"txt":"Te amo y sabrás"},
+     {"t":128.4,"txt":"Que nadie como yo te amará"},
+     {"t":132.0,"txt":"En esta canción yo veo quién soy"},
+     {"t":138.8,"txt":"Amor más que amor es el mío y lo siento"},
+     {"t":142.2,"txt":"Amor más que amor es el tuyo y presiento"},
+     {"t":145.6,"txt":"Amor más que amor es el nuestro"},
+     {"t":149.1,"txt":"Si tú me lo das..."},
+     {"t":152.6,"txt":"Te amo mucho, bonita"}
+   ],
+   chatReference:"Chat real del 21/11/2026 + cover real de 'Te amo y más' (private/media/te-amo-y-mas.mp3).",
    message:`A veces agarro la guitarra y me pongo a tocar "Vámonos a Marte", "Te quiero tanto" o "Te amo y más" pensando en ti. No soy músico ni nada, solo es mi forma de decirte lo que siento cuando las palabras se me quedan cortas.
 
 Esa madrugada del 21 de noviembre te puse que daría lo que fuera por estar ahí a tu lado, y lo sigo diciendo completamente en serio amor. Aunque sea solo para ver algo juntos, reírnos de cualquier tontería o estar en silencio.
 
-Mientras llega ese día, aquí sigo contigo a un mensaje de distancia siempre bonita ❤`, imageUrl:"", audioUrl:"" },
+Mientras llega ese día, aquí te dejé mi cover de "Te amo y más" — ponte audífonos y dale play bonita ❤`, imageUrl:"", audioUrl:"media/te-amo-y-mas.mp3" },
 
  { day:24, type:"romantic", title:"Nochebuena",
    interactive:{"kind": "layers", "button": "Sigue ♥"},
