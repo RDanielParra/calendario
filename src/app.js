@@ -1073,13 +1073,15 @@ function openDay(n, ev){
       const cStars=cin.querySelector('.lc-stars'), cFx=cin.querySelector('.lc-fx'), cShoot=cin.querySelector('.lc-shoot');
       const cHalo=cin.querySelector('.lc-halo'), cAurora=cin.querySelector('.lc-aurora');
       const cOrbs=[...cin.querySelectorAll('.lc-orb')];
-      for(let i=0;i<52;i++){
+      const isMob = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
+      const starCount = isMob ? 26 : 44;
+      for(let i=0;i<starCount;i++){
         const s=document.createElement('span');
         s.style.left=(Math.random()*100)+'%';
         s.style.top=(Math.random()*100)+'%';
         s.style.animationDelay=(Math.random()*4)+'s';
-        s.style.animationDuration=(2.0+Math.random()*3.4)+'s';
-        const sz=1.8+Math.random()*3.2;
+        s.style.animationDuration=(2.2+Math.random()*3.2)+'s';
+        const sz=2+Math.random()*2.8;
         s.style.width=sz+'px'; s.style.height=sz+'px';
         cStars.appendChild(s);
       }
@@ -1123,45 +1125,38 @@ function openDay(n, ev){
           cin.classList.add('has-viz');
         }catch(_){}
       };
-      const tickViz=()=>{
+      let lastVizTs=0;
+      const tickViz=(ts)=>{
         if(a.paused||!analyser||!freqData){ rafId=null; return; }
+        rafId=requestAnimationFrame(tickViz);
+        if(ts - lastVizTs < (isMob ? 48 : 30)) return; // ~20fps mobile / ~33fps desktop = silky & cool battery
+        lastVizTs=ts;
         analyser.getByteFrequencyData(freqData);
         const bins=[2,4,7,11,16];
         let sum=0;
         for(let i=0;i<5;i++){
           const v=freqData[bins[i]]/255;
           sum+=v;
-          const hCard=(4+v*12).toFixed(1)+'px';
-          const hCin=(4+v*18).toFixed(1)+'px';
-          if(cardBars[i]) cardBars[i].style.height=hCard;
-          if(cinBarsL[4-i]) cinBarsL[4-i].style.height=hCin;
-          if(cinBarsR[i]) cinBarsR[i].style.height=hCin;
+          const sc=(0.28 + v*0.95).toFixed(3);
+          if(cardBars[i]) cardBars[i].style.transform=`scaleY(${sc})`;
+          if(cinBarsL[4-i]) cinBarsL[4-i].style.transform=`scaleY(${sc})`;
+          if(cinBarsR[i]) cinBarsR[i].style.transform=`scaleY(${sc})`;
         }
         const avg=sum/5;
         const bass=(freqData[1]+freqData[2]+freqData[3])/(3*255);
-        if(cDisc){
-          const glow=(18+avg*32).toFixed(1);
-          cDisc.style.boxShadow=`0 0 ${glow}px rgba(255,140,185,${(0.38+avg*0.50).toFixed(2)})`;
-        }
         if(cHalo){
-          const hs=(0.94+bass*0.26).toFixed(3);
-          cHalo.style.transform=`translate(-50%,-50%) scale(${hs})`;
-          cHalo.style.opacity=(0.24+avg*0.52).toFixed(2);
+          const hs=(0.95+bass*0.20).toFixed(3);
+          cHalo.style.transform=`translate3d(-50%,-50%,0) scale(${hs})`;
+          cHalo.style.opacity=(0.28+avg*0.42).toFixed(2);
         }
         if(cAurora){
-          cAurora.style.opacity=(0.30+avg*0.42).toFixed(2);
-        }
-        if(cOrbs.length){
-          const os=(1+bass*0.18).toFixed(3);
-          cOrbs.forEach((o,i)=>{ o.style.opacity=(0.36+avg*0.36-(i*0.04)).toFixed(2); });
-          if(cOrbs[2]) cOrbs[2].style.transform=`scale(${os})`;
+          cAurora.style.opacity=(0.35+avg*0.35).toFixed(2);
         }
         const now=performance.now();
-        if(bass>0.62 && now-lastShoot>1600){
+        if(bass>0.64 && now-lastShoot>(isMob?2200:1600)){
           lastShoot=now;
-          shootStar(bass>0.78);
+          shootStar(bass>0.80);
         }
-        rafId=requestAnimationFrame(tickViz);
       };
 
       const positionTrack=(box,track,lines,idx,instant)=>{
@@ -1182,7 +1177,8 @@ function openDay(n, ev){
       let activeIdx=-1, hTimer=null, cTimer=null, fired={};
       const pickArt=()=>FLOAT_ART[Math.floor(Math.random()*FLOAT_ART.length)]();
       const burst=(count)=>{
-        for(let i=0;i<count;i++){
+        const n=isMob?Math.ceil(count*0.6):count;
+        for(let i=0;i<n;i++){
           const h=document.createElement('span');
           h.className='lc-burst';
           h.innerHTML=pickArt();
@@ -1217,7 +1213,7 @@ function openDay(n, ev){
           cin.classList.add('open');
           positionTrack(cBox,cTrack,cLines,Math.max(0,activeIdx),true);
         });
-        if(!cTimer){ spawnCin(); cTimer=setInterval(spawnCin,480); }
+        if(!cTimer){ spawnCin(); cTimer=setInterval(spawnCin, isMob?780:520); }
       };
       const closeCin=()=>{
         cin.classList.remove('open');
@@ -1278,15 +1274,15 @@ function openDay(n, ev){
         cPlay.setAttribute('aria-label',on?'Pausar':'Reproducir');
         if(on){
           duck(true);
-          if(!hTimer){ spawnHeart(); hTimer=setInterval(spawnHeart,460); }
-          if(cin.classList.contains('open') && !cTimer){ spawnCin(); cTimer=setInterval(spawnCin,480); }
+          if(!hTimer){ spawnHeart(); hTimer=setInterval(spawnHeart, isMob?760:500); }
+          if(cin.classList.contains('open') && !cTimer){ spawnCin(); cTimer=setInterval(spawnCin, isMob?780:520); }
           if(analyser && !rafId) rafId=requestAnimationFrame(tickViz);
         }else{
           duck(false);
           if(hTimer){ clearInterval(hTimer); hTimer=null; }
           if(cTimer){ clearInterval(cTimer); cTimer=null; }
           if(rafId){ cancelAnimationFrame(rafId); rafId=null; }
-          [...cardBars,...cinBarsL,...cinBarsR].forEach(b=>b.style.height='4px');
+          [...cardBars,...cinBarsL,...cinBarsR].forEach(b=>b.style.transform='scaleY(0.28)');
         }
       };
       btn.onclick=()=>{ initAudioViz(); if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume(); if(a.paused){ openCin(); a.play().catch(()=>{}); } else a.pause(); };
