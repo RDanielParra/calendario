@@ -539,7 +539,7 @@ audio{width:100%;margin-top:8px}
   color:#fff;
   background:linear-gradient(150deg,#2d1022 0%,#5b1d3d 48%,#311329 100%);
   opacity:0;pointer-events:none;transform:scale(1.03);
-  transition:opacity .45s ease,transform .45s ease,background 1.6s ease;
+  transition:opacity .55s ease,transform .55s ease,background 2.5s ease;
   overflow:hidden;
 }
 .la-cinema.open{opacity:1;pointer-events:auto;transform:scale(1)}
@@ -711,17 +711,22 @@ audio{width:100%;margin-top:8px}
 .lc-prog{display:flex;align-items:center;gap:10px}
 .lc-time{font-size:.78rem;font-weight:700;color:rgba(255,232,242,.9);min-width:34px;text-align:center;font-variant-numeric:tabular-nums}
 .lc-bar{
-  position:relative;flex:1;height:8px;border-radius:999px;cursor:pointer;
+  position:relative;flex:1;height:28px;cursor:pointer;touch-action:none;
+  display:flex;align-items:center;user-select:none;
+}
+.lc-track{
+  position:relative;width:100%;height:7px;border-radius:999px;
   background:rgba(255,255,255,.22);
 }
 .lc-fill{
   height:100%;width:0%;border-radius:999px;
   background:linear-gradient(90deg,#ffb3cd,#ff5d96);
   box-shadow:0 0 12px rgba(255,110,165,.7);
+  pointer-events:none;
 }
 .lc-ctrl{display:flex;align-items:center;justify-content:center;gap:22px;margin-top:14px}
-.lc-bars{margin-top:0;height:20px}
-.lc-bars i{height:20px;background:linear-gradient(180deg,#fff,#ff9bc0);opacity:.38}
+.lc-bars{margin-top:0;height:28px;gap:4px}
+.lc-bars i{width:4.5px;height:28px;background:linear-gradient(180deg,#fff,#ff9bc0);opacity:.42}
 .la-cinema.playing .lc-bars i{opacity:1;animation:laBar .85s ease-in-out infinite}
 .la-cinema.playing .lc-bars i:nth-child(2){animation-delay:.16s}
 .la-cinema.playing .lc-bars i:nth-child(3){animation-delay:.32s}
@@ -737,3 +742,704 @@ audio{width:100%;margin-top:8px}
 }
 .lc-play:hover{transform:scale(1.07)}
 .lc-play:active{transform:scale(.92)}
+
+/* ===== Mini album track pills & Mars cosmic theme ===== */
+.la-tracks{
+  position:relative;z-index:1;
+  display:flex;flex-wrap:wrap;justify-content:center;gap:6px;
+  margin:0 auto 12px;
+}
+.la-tr{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:5px 11px 5px 7px;border-radius:999px;
+  border:1.5px solid rgba(235,134,168,.42);
+  background:rgba(255,255,255,.72);color:#943559;
+  font-family:inherit;font-size:.76rem;font-weight:700;cursor:pointer;
+  transition:transform .16s ease,background .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease;
+}
+.la-tr:hover{background:#fff;transform:translateY(-1px)}
+.la-trn{
+  width:18px;height:18px;border-radius:50%;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:.68rem;font-weight:800;
+  background:rgba(235,128,164,.22);color:#a83360;
+}
+.la-tr.on{
+  background:linear-gradient(135deg,#ff8fb5,#e44c7d);
+  border-color:transparent;color:#fff;
+  box-shadow:0 4px 12px rgba(228,76,125,.32);
+}
+.la-tr.on .la-trn{background:rgba(255,255,255,.26);color:#fff}
+
+.love-aud[data-theme="mars"]{
+  background:linear-gradient(155deg,#fff5f1 0%,#fde4dc 48%,#efe6fb 100%);
+  border-color:rgba(224,126,104,.55);
+  box-shadow:0 10px 28px rgba(176,88,78,.24),inset 0 2px 0 rgba(255,255,255,.92);
+}
+.love-aud[data-theme="mars"] .la-tr.on{
+  background:linear-gradient(135deg,#e9785a,#9b4677);
+  box-shadow:0 4px 12px rgba(186,82,88,.34);
+}
+.love-aud[data-theme="mars"] .la-disc{
+  background:radial-gradient(circle at 50% 50%,#ffbfa0 0%,#d9644d 32%,#281b38 33%,#161124 68%,#3c2548 70%,#161124 100%);
+}
+.love-aud[data-theme="mars"] .la-play{
+  background:linear-gradient(135deg,#f08365,#b8466d);
+  box-shadow:0 7px 18px rgba(196,82,92,.42);
+}
+.love-aud[data-theme="mars"] .la-fill{
+  background:linear-gradient(90deg,#ffb899,#d9595a,#8e4a8c);
+}
+.love-aud[data-theme="mars"] .la-line.is-active{
+  color:#a83b4a;
+  text-shadow:0 2px 14px rgba(232,118,92,.42);
+}
+
+.lc-hmeta{flex:1;min-width:0;text-align:left}
+.lc-idx{
+  flex:0 0 auto;
+  padding:4px 10px;border-radius:999px;
+  font-size:.72rem;font-weight:800;letter-spacing:.03em;
+  background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.26);
+  color:rgba(255,240,246,.92);
+}
+.lc-skip{
+  width:42px;height:42px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.14);color:#fff;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:transform .16s ease,background .2s ease;
+}
+.lc-skip svg{width:19px;height:19px;display:block}
+.lc-skip:hover{background:rgba(255,255,255,.26);transform:scale(1.07)}
+.lc-skip:active{transform:scale(.92)}
+.lc-moon.is-mars{width:116px;height:116px;top:12px;left:12px;opacity:.88}
+
+/* Cosmic Mars sky moods (60fps pure gradients, zero filter:blur) */
+.la-cinema[data-theme="mars"]{
+  background:linear-gradient(155deg,#0d1026 0%,#26193b 48%,#3b1c2e 100%);
+}
+.la-cinema[data-theme="mars"][data-mood="bridge"]{
+  background:linear-gradient(155deg,#13142e 0%,#45203a 50%,#5e2829 100%);
+}
+.la-cinema[data-theme="mars"][data-mood="climax"]{
+  background:linear-gradient(155deg,#1b102d 0%,#6d2536 48%,#8f3b2e 100%);
+}
+.la-cinema[data-theme="mars"][data-mood="outro"]{
+  background:linear-gradient(155deg,#090b1c 0%,#1d1532 52%,#2e1628 100%);
+}
+.la-cinema[data-theme="mars"] .lc-aurora{
+  background:
+    radial-gradient(ellipse 65% 34% at 24% 36%,rgba(244,126,92,.36),transparent 72%),
+    radial-gradient(ellipse 64% 34% at 78% 58%,rgba(128,118,245,.30),transparent 72%),
+    radial-gradient(ellipse 56% 28% at 50% 24%,rgba(255,186,138,.24),transparent 74%);
+}
+.la-cinema[data-theme="mars"] .lc-o1{background:radial-gradient(circle,rgba(240,118,84,.52) 0%,transparent 70%)}
+.la-cinema[data-theme="mars"] .lc-o2{background:radial-gradient(circle,rgba(130,115,245,.38) 0%,transparent 70%)}
+.la-cinema[data-theme="mars"] .lc-o3{background:radial-gradient(circle,rgba(232,132,148,.36) 0%,transparent 70%)}
+.la-cinema[data-theme="mars"] .lc-halo .lc-r1{border-color:rgba(255,186,148,.36)}
+.la-cinema[data-theme="mars"] .lc-halo .lc-r2{border-color:rgba(168,178,255,.32)}
+.la-cinema[data-theme="mars"] .lc-halo .lc-r3{border-color:rgba(255,220,175,.30)}
+.la-cinema[data-theme="mars"] .lc-slot{
+  text-shadow:0 0 28px rgba(255,152,118,.78),0 4px 18px rgba(10,8,24,.55);
+}
+.la-cinema[data-theme="mars"] .lc-fill{
+  background:linear-gradient(90deg,#ffc29c,#eb7357,#a362b8);
+  box-shadow:0 0 12px rgba(240,126,92,.72);
+}
+.la-cinema[data-theme="mars"] .lc-play{
+  background:linear-gradient(135deg,#f08365,#b8466d);
+  box-shadow:0 8px 28px rgba(232,112,92,.55);
+}
+@media (max-width:480px){
+  .lc-ctrl{gap:14px}
+  .lc-skip{width:38px;height:38px}
+  .lc-play{width:56px;height:56px}
+  .lc-moon.is-mars{width:86px;height:86px}
+}
+
+/* ===== Spotify-style Album Cover Card ===== */
+.alb-card{
+  position:relative;margin:14px auto 4px;max-width:340px;
+  padding:16px 16px 14px;border-radius:26px;text-align:center;
+  background:linear-gradient(160deg,#fff7fa 0%,#ffe5ef 52%,#f8ece8 100%);
+  border:2px solid rgba(240,148,178,.52);
+  box-shadow:0 12px 30px rgba(206,104,138,.22),inset 0 2px 0 rgba(255,255,255,.92);
+}
+.alb-badge{margin-bottom:14px}
+.alb-stage{
+  position:relative;display:block;width:214px;height:186px;
+  margin:0 auto;padding:0;border:0;background:none;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;
+}
+.alb-cover{
+  position:relative;z-index:2;width:186px;height:186px;
+  border-radius:16px;overflow:hidden;
+  box-shadow:0 14px 28px rgba(42,16,40,.34),0 0 0 1px rgba(255,255,255,.28);
+  transition:transform .42s cubic-bezier(.22,1,.36,1),box-shadow .42s ease;
+}
+.alb-svg{width:100%;height:100%;display:block}
+.alb-peek{
+  position:absolute;z-index:1;top:8px;left:36px;
+  width:170px;height:170px;border-radius:50%;
+  background:
+    radial-gradient(circle,#ff99b8 0 24%,#2d1a26 25% 27%,#111018 28% 54%,#262130 55% 56%,#111018 57% 78%,#241f2c 79% 80%,#0e0d14 81% 100%);
+  box-shadow:0 10px 22px rgba(20,10,24,.38);
+  transform:translate3d(0,0,0) rotate(0deg);
+  transition:transform .55s cubic-bezier(.22,1,.36,1);
+}
+.alb-peek-lbl{
+  position:absolute;top:50%;left:50%;width:12px;height:12px;
+  margin:-6px 0 0 -6px;border-radius:50%;background:#fff6f8;
+  box-shadow:0 0 0 1px rgba(0,0,0,.22);
+}
+.alb-stage:hover .alb-peek,.alb-stage:focus-visible .alb-peek{
+  transform:translate3d(26px,0,0) rotate(32deg);
+}
+.alb-stage:hover .alb-cover,.alb-stage:focus-visible .alb-cover{
+  transform:translate3d(-6px,-3px,0) scale(1.02);
+  box-shadow:0 18px 34px rgba(42,16,40,.42),0 0 0 1px rgba(255,255,255,.35);
+}
+.alb-stage:active .alb-cover{transform:scale(.97)}
+.alb-playfab{
+  position:absolute;right:12px;bottom:12px;
+  width:44px;height:44px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(135deg,#ff94b7,#e44c7d);
+  color:#fff;border:2px solid rgba(255,255,255,.85);
+  box-shadow:0 8px 20px rgba(228,76,125,.48);
+  transition:transform .2s ease;
+}
+.alb-playfab svg{width:20px;height:20px;margin-left:2px;display:block}
+.alb-stage:hover .alb-playfab{transform:scale(1.08)}
+.alb-info{margin:14px 0 12px}
+.alb-title{font-family:'Caveat',cursive;font-size:1.75rem;font-weight:700;color:#6f1f3e;line-height:1.05}
+.alb-sub{font-size:.78rem;font-weight:600;color:#a54f6e;margin-top:2px}
+.alb-list{display:flex;flex-direction:column;gap:7px;text-align:left}
+.alb-row{
+  display:flex;align-items:center;gap:10px;width:100%;
+  padding:9px 11px;border-radius:14px;cursor:pointer;
+  border:1.5px solid rgba(235,142,174,.34);
+  background:rgba(255,255,255,.72);color:#752544;
+  font-family:inherit;text-align:left;
+  transition:transform .16s ease,background .2s ease,border-color .2s ease;
+}
+.alb-row:hover{background:#fff;border-color:rgba(228,96,142,.62);transform:translateY(-1px)}
+.alb-row:active{transform:scale(.98)}
+.alb-row.on{background:#fff;border-color:rgba(228,76,125,.65);box-shadow:0 4px 12px rgba(224,96,140,.16)}
+.alb-rn{font-size:.74rem;font-weight:800;color:#c9678a;font-variant-numeric:tabular-nums;min-width:18px}
+.alb-rt{flex:1;min-width:0;display:flex;flex-direction:column;line-height:1.18}
+.alb-rt b{font-size:.88rem;color:#6d1f3e;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alb-rt small{font-size:.72rem;color:#a65c76;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.alb-rp{
+  flex:0 0 28px;width:28px;height:28px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(235,128,164,.2);color:#c43c6c;
+}
+.alb-rp svg{width:13px;height:13px;margin-left:1px;display:block}
+
+/* ===== Full-Screen Vinyl Turntable Intro Animation (60 FPS GPU-only) ===== */
+.vt-intro{
+  position:fixed;inset:0;z-index:10000;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+  padding:24px;overflow:hidden;color:#fff;
+  background:radial-gradient(circle at 50% 42%,#442038 0%,#1d0f22 62%,#0f0814 100%);
+  opacity:0;pointer-events:none;
+  transition:opacity .42s cubic-bezier(.22,1,.36,1);
+}
+.vt-intro[data-theme="mars"]{
+  background:radial-gradient(circle at 50% 42%,#46232e 0%,#1c132d 62%,#0a0918 100%);
+}
+.vt-intro.open{opacity:1;pointer-events:auto}
+.vt-intro.s-fade{opacity:0;transition:opacity .62s ease}
+.vt-bg{
+  position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 50% 48%,rgba(255,158,186,.16) 0%,transparent 58%);
+}
+.vt-skip{
+  position:absolute;top:20px;right:20px;z-index:5;
+  padding:7px 14px;border-radius:999px;cursor:pointer;
+  border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.12);
+  color:#fff;font-family:inherit;font-size:.76rem;font-weight:700;
+}
+.vt-scene{
+  position:relative;width:min(86vw,340px);height:min(86vw,340px);
+  display:flex;align-items:center;justify-content:center;
+}
+/* Turntable base/deck */
+/* Horizontal panoramic sky pan (Mars enters smoothly from left, Moon exits right) */
+.lc-sky-pan{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+}
+.lc-body{
+  position:absolute;pointer-events:none;
+  will-change:transform,opacity;
+  transition:transform 2.6s cubic-bezier(.22,1,.36,1),opacity 2.1s ease;
+}
+.lc-body svg{width:100%;height:100%;display:block}
+/* Moon resting upper-left on "Te amo y más" */
+.lc-body-moon{
+  top:6vh;left:8vw;width:124px;height:124px;
+  transform:translate3d(0,0,0);opacity:.92;
+}
+/* Mars waiting outside the LEFT edge of the screen */
+.lc-body-mars{
+  top:5vh;left:8vw;width:138px;height:138px;
+  transform:translate3d(-120vw,18px,0);opacity:0;
+}
+/* Pan RIGHT when switching to "Vámonos a Marte" */
+.lc-sky-pan[data-pos="mars"] .lc-body-moon{
+  transform:translate3d(120vw,20px,0);opacity:0;
+}
+.lc-sky-pan[data-pos="mars"] .lc-body-mars{
+  transform:translate3d(0,0,0);opacity:.96;
+}
+/* "Eres": Star -> Supernova shockwave -> glowing settled Nebula (60 FPS GPU-only, zero blur!) */
+.lc-body-sun{
+  top:5vh;left:8vw;width:138px;height:138px;
+  transform:translate3d(-120vw,20px,0);opacity:0;
+}
+.lc-sky-pan[data-pos="eres"] .lc-body-moon,
+.lc-sky-pan[data-pos="eres"] .lc-body-mars{
+  transform:translate3d(120vw,20px,0);opacity:0;
+}
+.lc-sky-pan[data-pos="eres"] .lc-body-sun{
+  transform:translate3d(0,0,0);opacity:.96;
+}
+.lc-body-sun svg{
+  position:relative;z-index:2;
+  transition:transform 2.4s cubic-bezier(.22,1,.36,1),opacity 2.2s ease;
+}
+/* As the supernova explodes, the bright star core swells then softens into the nebula heart */
+.la-cinema[data-nova="burst1"] .lc-body-sun svg,
+.la-cinema[data-nova="burst2"] .lc-body-sun svg{
+  transform:scale(1.36);
+}
+.la-cinema[data-nova="nebula"] .lc-body-sun svg,
+.la-cinema[data-nova="settled"] .lc-body-sun svg{
+  transform:scale(.82);opacity:.72;
+}
+/* Shockwave rings + JWST starburst spikes + full-screen supernova flash */
+.lc-nova-ring{
+  position:absolute;top:50%;left:50%;width:120px;height:120px;
+  margin:-60px 0 0 -60px;border-radius:50%;
+  border:2.5px solid rgba(255,226,158,.86);
+  opacity:0;transform:scale(.5);pointer-events:none;z-index:1;
+}
+.lc-nova-ring.nr2{border-color:rgba(255,126,162,.72);border-width:2px}
+.lc-nova-ring.nr3{border-color:rgba(104,226,214,.68);border-width:1.6px}
+.la-cinema[data-nova="burst1"] .nr1,
+.la-cinema[data-nova="burst2"] .nr1{
+  animation:novaRing 2.6s cubic-bezier(.14,.82,.42,1) forwards;
+}
+.la-cinema[data-nova="burst1"] .nr2,
+.la-cinema[data-nova="burst2"] .nr2{
+  animation:novaRing 3.2s cubic-bezier(.14,.82,.42,1) .24s forwards;
+}
+.la-cinema[data-nova="burst1"] .nr3,
+.la-cinema[data-nova="burst2"] .nr3{
+  animation:novaRing 3.8s cubic-bezier(.14,.82,.42,1) .52s forwards;
+}
+@keyframes novaRing{
+  0%{opacity:1;transform:scale(.45)}
+  50%{opacity:.68}
+  100%{opacity:0;transform:scale(6.8)}
+}
+.lc-nova-spikes{
+  position:absolute;top:50%;left:50%;width:320px;height:320px;
+  margin:-160px 0 0 -160px;pointer-events:none;z-index:3;opacity:0;
+  transform:scale(.35) rotate(0deg);
+}
+.la-cinema[data-nova="burst1"] .lc-nova-spikes,
+.la-cinema[data-nova="burst2"] .lc-nova-spikes{
+  animation:novaSpikes 3.2s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes novaSpikes{
+  0%{opacity:0;transform:scale(.35) rotate(-12deg)}
+  18%{opacity:1;transform:scale(1.45) rotate(0deg)}
+  55%{opacity:.78;transform:scale(1.8) rotate(8deg)}
+  100%{opacity:0;transform:scale(2.3) rotate(14deg)}
+}
+.lc-nova-flash{
+  position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;
+  background:radial-gradient(circle at 14% 16%,rgba(255,244,205,.82) 0%,rgba(255,168,112,.42) 28%,rgba(195,92,165,.18) 56%,transparent 78%);
+}
+.la-cinema[data-nova="burst1"] .lc-nova-flash,
+.la-cinema[data-nova="burst2"] .lc-nova-flash{
+  animation:novaScreenFlash 2.4s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes novaScreenFlash{
+  0%{opacity:0}
+  14%{opacity:.95}
+  42%{opacity:.38}
+  100%{opacity:0}
+}
+.lc-nova-flare{
+  position:absolute;top:50%;left:50%;width:280px;height:280px;
+  margin:-140px 0 0 -140px;border-radius:50%;pointer-events:none;z-index:0;opacity:0;
+  background:radial-gradient(circle,rgba(255,248,215,.95) 0%,rgba(255,172,102,.55) 30%,rgba(235,98,154,.24) 56%,transparent 76%);
+  transform:scale(.5);
+}
+.la-cinema[data-nova="burst1"] .lc-nova-flare,
+.la-cinema[data-nova="burst2"] .lc-nova-flare{
+  animation:novaFlare 2.8s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes novaFlare{
+  0%{opacity:0;transform:scale(.5)}
+  16%{opacity:1;transform:scale(1.9)}
+  100%{opacity:0;transform:scale(3.4)}
+}
+/* Sculpted real cosmic nebula clouds + gas filaments SVG (zero heavy GPU blur!) */
+.lc-nebula{
+  position:absolute;inset:-6%;pointer-events:none;
+  opacity:0;transform:scale(.76);
+  transition:opacity 3.0s cubic-bezier(.22,1,.36,1),transform 3.8s cubic-bezier(.22,1,.36,1);
+  will-change:opacity,transform;
+}
+.lc-nebula-svg{
+  position:absolute;inset:0;width:100%;height:100%;display:block;
+  will-change:transform;
+  animation:nbSvgDrift 24s ease-in-out infinite alternate;
+}
+@keyframes nbSvgDrift{
+  from{transform:scale(1) translate3d(-1%,0,0)}
+  to{transform:scale(1.06) translate3d(1%,-1%,0)}
+}
+.la-cinema[data-theme="eres"][data-nova="burst1"] .lc-nebula{opacity:.72;transform:scale(.96)}
+.la-cinema[data-theme="eres"][data-nova="nebula"] .lc-nebula{opacity:.94;transform:scale(1.02)}
+.la-cinema[data-theme="eres"][data-nova="burst2"] .lc-nebula{opacity:1;transform:scale(1.08)}
+.la-cinema[data-theme="eres"][data-nova="settled"] .lc-nebula{opacity:.82;transform:scale(1.04)}
+.nb-cloud{
+  position:absolute;border-radius:50%;will-change:transform;
+  animation:nbDrift 18s ease-in-out infinite alternate;
+}
+.nb-1{
+  width:72vw;height:60vh;top:2%;left:-8%;
+  background:radial-gradient(ellipse at 45% 45%,rgba(255,152,102,.36) 0%,rgba(218,88,136,.24) 44%,transparent 72%);
+}
+.nb-2{
+  width:76vw;height:64vh;bottom:-6%;right:-10%;animation-delay:-6s;
+  background:radial-gradient(ellipse at 52% 52%,rgba(72,196,178,.32) 0%,rgba(98,108,214,.22) 46%,transparent 74%);
+}
+.nb-3{
+  width:56vw;height:52vh;top:20%;left:22%;animation-delay:-11s;
+  background:radial-gradient(ellipse at 50% 50%,rgba(255,214,142,.26) 0%,rgba(168,94,196,.18) 48%,transparent 72%);
+}
+@keyframes nbDrift{
+  from{transform:translate3d(-2%,-1%,0) rotate(-3deg) scale(1)}
+  to{transform:translate3d(3%,2%,0) rotate(3deg) scale(1.08)}
+}
+/* Soft radial rays during the supernova / nebula climax */
+.lc-sunrays{
+  position:absolute;inset:-20%;pointer-events:none;opacity:0;
+  background:
+    conic-gradient(from 118deg at 14% 12%,
+      transparent 0deg,rgba(255,222,140,.14) 8deg,transparent 18deg,
+      rgba(255,162,138,.10) 26deg,transparent 38deg,
+      rgba(255,232,168,.12) 48deg,transparent 62deg,transparent 360deg);
+  transition:opacity 2.2s ease;
+  will-change:opacity,transform;
+}
+.la-cinema[data-theme="eres"] .lc-sunrays{
+  opacity:.35;animation:erRays 16s ease-in-out infinite alternate;
+}
+.la-cinema[data-theme="eres"][data-nova="burst1"] .lc-sunrays,
+.la-cinema[data-theme="eres"][data-nova="burst2"] .lc-sunrays{opacity:.92}
+.la-cinema[data-theme="eres"][data-nova="nebula"] .lc-sunrays,
+.la-cinema[data-theme="eres"][data-nova="settled"] .lc-sunrays{opacity:.42}
+@keyframes erRays{
+  from{transform:rotate(-2deg) scale(1)}
+  to{transform:rotate(4deg) scale(1.04)}
+}
+.lc-motes{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+  opacity:0;transition:opacity 2.0s ease;
+}
+.la-cinema[data-theme="eres"] .lc-motes{opacity:.82}
+.lc-mote{
+  position:absolute;border-radius:50%;
+  background:radial-gradient(circle,#fff6cf 0%,rgba(255,212,118,.45) 55%,transparent 100%);
+  will-change:transform,opacity;
+  animation:erMote 10s ease-in-out infinite;
+}
+@keyframes erMote{
+  0%{transform:translate3d(0,0,0);opacity:.18}
+  50%{transform:translate3d(24px,-38px,0);opacity:.9}
+  100%{transform:translate3d(-12px,-76px,0);opacity:.12}
+}
+.la-cinema[data-theme="eres"] .lc-aurora{
+  background:
+    radial-gradient(ellipse 65% 34% at 22% 28%,rgba(255,172,118,.28),transparent 72%),
+    radial-gradient(ellipse 62% 32% at 76% 62%,rgba(92,196,178,.24),transparent 72%),
+    radial-gradient(ellipse 56% 28% at 50% 20%,rgba(218,118,176,.22),transparent 74%);
+}
+.la-cinema[data-theme="eres"] .lc-fill{
+  background:linear-gradient(90deg,#ffe59e,#f0a454,#64b8a0);
+  box-shadow:0 0 12px rgba(255,198,108,.7);
+}
+.la-cinema[data-theme="eres"] .lc-play{
+  background:linear-gradient(135deg,#f5b96b,#c9763c);
+  box-shadow:0 8px 28px rgba(235,162,84,.52);
+}
+.la-cinema[data-theme="eres"] .lc-vrange{
+  background:linear-gradient(90deg,#ffe59e 0%,#e89a48 var(--vp,25%),rgba(255,255,255,.24) var(--vp,25%),rgba(255,255,255,.24) 100%);
+}
+.la-cinema[data-theme="eres"] .lc-slot{
+  text-shadow:0 0 28px rgba(255,204,116,.76),0 4px 18px rgba(14,24,26,.55);
+}
+.la-cinema[data-theme="eres"] .lc-stars{opacity:.88}
+@media (max-width:480px){
+  .lc-body-sun{top:9vh;left:4vw;width:102px;height:102px}
+}
+/* Smooth dual-layer sky gradient crossfade (60 FPS GPU opacity, zero snap!) */
+.lc-sky{
+  position:absolute;inset:0;pointer-events:none;
+  opacity:0;will-change:opacity;
+  transition:opacity 2.6s cubic-bezier(.22,1,.36,1);
+}
+.lc-sky-a{opacity:1;background:linear-gradient(150deg,#2d1022 0%,#5b1d3d 48%,#311329 100%)}
+/* Subtle parallax drift on stars & aurora along with the sky pan */
+.lc-stars{
+  position:absolute;inset:-4% -24%;pointer-events:none;
+  will-change:transform;
+  transition:transform 2.6s cubic-bezier(.22,1,.36,1);
+}
+.lc-aurora{
+  transition:opacity 2.0s ease;
+}
+@media (max-width:480px){
+  .lc-body-moon{top:10vh;left:4vw;width:90px;height:90px}
+  .lc-body-mars{top:9vh;left:4vw;width:102px;height:102px}
+}
+
+/* ===== Song-specific signature animations (60 FPS GPU-only, zero blur) ===== */
+/* "Te amo y más": warm marigold-rose petals + breathing candlelight heart halo */
+.lc-love-glow{
+  position:absolute;top:50%;left:50%;width:min(76vw,420px);height:min(70vw,380px);
+  transform:translate3d(-50%,-50%,0) scale(.94);
+  opacity:0;pointer-events:none;
+  transition:opacity 1.8s ease,transform 2.2s ease;
+}
+.la-cinema[data-theme="love"] .lc-love-glow{
+  opacity:.72;animation:lgBreathe 5.2s ease-in-out infinite alternate;
+}
+.la-cinema[data-theme="love"][data-mood="climax"] .lc-love-glow{opacity:1}
+@keyframes lgBreathe{
+  from{transform:translate3d(-50%,-50%,0) scale(.94)}
+  to{transform:translate3d(-50%,-50%,0) scale(1.06)}
+}
+.lc-petals{
+  position:absolute;inset:0;pointer-events:none;overflow:hidden;
+  opacity:0;transition:opacity 1.8s ease;
+}
+.la-cinema[data-theme="love"] .lc-petals{opacity:.82}
+.lc-petal{
+  position:absolute;top:-24px;width:12px;height:7px;
+  border-radius:65% 35% 65% 35%;
+  background:linear-gradient(135deg,#ffd58a,#ff96b6);
+  opacity:.75;will-change:transform,opacity;
+  animation:lcPetal 13s linear infinite;
+}
+.lc-petal:nth-child(even){background:linear-gradient(135deg,#ffe7b0,#ffb76b);width:10px;height:6px}
+@keyframes lcPetal{
+  0%{transform:translate3d(0,-20px,0) rotate(0deg);opacity:0}
+  10%{opacity:.78}
+  88%{opacity:.66}
+  100%{transform:translate3d(var(--pd,40px),108vh,0) rotate(320deg);opacity:0}
+}
+
+/* "Vámonos a Marte": self-drawing constellation + misty Martian ridge horizon */
+.lc-constellation{
+  position:absolute;top:11vh;right:7vw;width:min(42vw,270px);height:auto;
+  opacity:0;transform:translate3d(30px,0,0);
+  pointer-events:none;
+  transition:opacity 1.8s ease,transform 2.4s cubic-bezier(.22,1,.36,1);
+}
+.la-cinema[data-theme="mars"] .lc-constellation{
+  opacity:.52;transform:translate3d(0,0,0);
+}
+.la-cinema[data-theme="mars"] .lc-constellation.is-drawn{
+  opacity:.95;
+}
+.lc-c-lines path{
+  stroke-dasharray:1;stroke-dashoffset:1;
+  transition:stroke-dashoffset 2.6s cubic-bezier(.22,1,.36,1);
+}
+.lc-constellation.is-drawn .lc-c-lines path{
+  stroke-dashoffset:0;
+}
+.lc-c-dots circle{
+  opacity:.55;transition:opacity 1.2s ease;
+}
+.lc-constellation.is-drawn .lc-c-dots circle{
+  opacity:1;
+}
+.lc-mars-horizon{
+  position:absolute;left:0;right:0;bottom:0;width:100%;height:clamp(100px,19vh,180px);
+  pointer-events:none;
+  opacity:0;transform:translate3d(0,68px,0);
+  transition:opacity 2.2s ease,transform 2.5s cubic-bezier(.22,1,.36,1);
+  will-change:transform,opacity;
+}
+.la-cinema[data-theme="mars"] .lc-mars-horizon{
+  opacity:.92;transform:translate3d(0,0,0);
+}
+.la-cinema[data-theme="mars"][data-mood="climax"] .lc-mars-horizon{
+  opacity:1;transform:translate3d(0,-6px,0);
+}
+.la-cinema[data-theme="mars"][data-mood="outro"] .lc-mars-horizon{
+  opacity:.62;transform:translate3d(0,18px,0);
+}
+@media (max-width:480px){
+  .lc-constellation{top:13vh;right:4vw;width:48vw}
+}
+/* Volume slider inside full-screen player */
+.lc-vol{
+  display:flex;align-items:center;justify-content:center;gap:10px;
+  max-width:210px;margin:12px auto 0;
+}
+.lc-vbtn{
+  flex:0 0 32px;width:32px;height:32px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.26);
+  background:rgba(255,255,255,.12);color:#fff;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  transition:background .18s ease,transform .15s ease;
+}
+.lc-vbtn svg{width:17px;height:17px;display:block}
+.lc-vbtn:hover{background:rgba(255,255,255,.24);transform:scale(1.06)}
+.lc-vrange{
+  -webkit-appearance:none;appearance:none;flex:1;height:5px;border-radius:999px;
+  background:linear-gradient(90deg,#ffb3cd 0%, #ffb3cd var(--vp,55%), rgba(255,255,255,.24) var(--vp,55%), rgba(255,255,255,.24) 100%);
+  outline:none;cursor:pointer;
+}
+.la-cinema[data-theme="mars"] .lc-vrange{
+  background:linear-gradient(90deg,#ffb899 0%, #eb7357 var(--vp,55%), rgba(255,255,255,.24) var(--vp,55%), rgba(255,255,255,.24) 100%);
+}
+.lc-vrange::-webkit-slider-thumb{
+  -webkit-appearance:none;appearance:none;width:14px;height:14px;border-radius:50%;
+  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer;
+}
+.lc-vrange::-moz-range-thumb{
+  width:14px;height:14px;border-radius:50%;border:0;
+  background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.35);cursor:pointer;
+}
+
+.vt-deck{
+  position:absolute;inset:0;z-index:1;border-radius:26px;
+  background:linear-gradient(145deg,#3b232a 0%,#23131b 100%);
+  border:2px solid rgba(255,212,196,.24);
+  box-shadow:0 26px 60px rgba(0,0,0,.55),inset 0 2px 0 rgba(255,255,255,.14);
+  opacity:0;transform:translate3d(0,34px,0) scale(.92);
+  transition:opacity .62s cubic-bezier(.22,1,.36,1),transform .68s cubic-bezier(.22,1,.36,1);
+}
+.vt-intro.s-deck .vt-deck{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.vt-platter{
+  position:absolute;top:50%;left:46%;
+  width:78%;height:78%;transform:translate(-50%,-50%);
+  border-radius:50%;
+  background:radial-gradient(circle,#26212c 0%,#141118 68%,#4a3842 70%,#1b1520 74%,#0f0c14 100%);
+  box-shadow:inset 0 0 0 2px rgba(255,220,210,.16),0 8px 24px rgba(0,0,0,.45);
+}
+.vt-led{
+  position:absolute;left:22px;bottom:20px;width:8px;height:8px;border-radius:50%;
+  background:#ff9ebb;opacity:.4;transition:opacity .3s ease,box-shadow .3s ease;
+}
+.vt-intro.s-arm .vt-led{opacity:1;box-shadow:0 0 12px #ff8fb8,0 0 4px #fff}
+/* Tonearm ("el palito") — sits ABOVE vinyl (z-index: 4) */
+.vt-arm-wrap{
+  position:absolute;top:14%;right:8%;width:52px;height:52px;z-index:4;
+  opacity:0;transform:translate3d(0,22px,0) scale(.9);
+  transition:opacity .6s cubic-bezier(.22,1,.36,1),transform .65s cubic-bezier(.22,1,.36,1);
+}
+.vt-intro.s-deck .vt-arm-wrap{opacity:1;transform:translate3d(0,0,0) scale(1)}
+.vt-arm-base{
+  width:46px;height:46px;border-radius:50%;
+  background:radial-gradient(circle at 38% 35%,#f2dce2 0%,#b496a0 45%,#4d3942 100%);
+  border:2px solid rgba(255,255,255,.32);
+  box-shadow:0 8px 18px rgba(0,0,0,.45);
+}
+.vt-arm{
+  position:absolute;top:22px;left:20px;width:7px;height:142px;
+  border-radius:4px;transform-origin:50% 0%;
+  background:linear-gradient(90deg,#d8c4cc,#fff3f7,#a88e98);
+  box-shadow:0 6px 14px rgba(0,0,0,.42);
+  transform:rotate(-26deg);
+  transition:transform .72s cubic-bezier(.34,1.18,.48,1);
+}
+.vt-intro.s-arm .vt-arm{transform:rotate(24deg)}
+.vt-head{
+  position:absolute;bottom:-8px;left:50%;width:18px;height:26px;
+  margin-left:-9px;border-radius:4px;
+  background:linear-gradient(145deg,#35222c,#1c1018);
+  border:1.5px solid rgba(255,214,226,.55);
+  transform:rotate(16deg);
+}
+/* Grooved vinyl disc */
+.vt-vinyl{
+  position:absolute;z-index:2;
+  width:72%;height:72%;border-radius:50%;
+  background:#111018;
+  box-shadow:0 16px 38px rgba(0,0,0,.55);
+  transform:translate3d(-12%,0,0) scale(.92);
+  transition:transform .82s cubic-bezier(.22,1,.36,1);
+  will-change:transform;
+}
+.vt-grooves{
+  position:absolute;inset:0;border-radius:50%;
+  background:
+    repeating-radial-gradient(circle,#17151f 0 2px,#0d0c13 2px 5px);
+}
+.vt-grooves::after{
+  content:'';position:absolute;inset:0;border-radius:50%;
+  background:conic-gradient(from 18deg,transparent 0 42deg,rgba(255,255,255,.11) 60deg,transparent 84deg 218deg,rgba(255,255,255,.09) 240deg,transparent 268deg);
+}
+.vt-label{
+  position:absolute;top:50%;left:50%;width:38%;height:38%;
+  transform:translate(-50%,-50%);border-radius:50%;
+  background:radial-gradient(circle at 38% 35%,#ffb6ce,#df5d89 72%,#9b2f58);
+  display:flex;align-items:flex-start;justify-content:center;text-align:center;
+  padding:14px 6px 0;box-shadow:0 0 0 3px #14121c;
+}
+.vt-intro[data-theme="mars"] .vt-label{
+  background:radial-gradient(circle at 38% 35%,#ffc7a8,#de6c54 72%,#8c2c38);
+}
+.vt-lbl-t{
+  font-family:'Caveat',cursive;font-size:.82rem;font-weight:700;
+  color:#fff;line-height:1.0;max-width:90%;
+}
+.vt-spindle{
+  position:absolute;top:50%;left:50%;width:12px;height:12px;
+  margin:-6px 0 0 -6px;border-radius:50%;
+  background:#f8eef2;box-shadow:0 0 0 2px rgba(0,0,0,.35);
+}
+.vt-intro.s-slide .vt-vinyl{transform:translate3d(42%,0,0) scale(.96)}
+.vt-intro.s-deck .vt-vinyl{
+  transform:translate3d(-4%,0,0) scale(1);
+  animation:vtSpin 2.6s linear infinite;
+}
+@keyframes vtSpin{
+  from{transform:translate3d(-4%,0,0) scale(1) rotate(0deg)}
+  to{transform:translate3d(-4%,0,0) scale(1) rotate(360deg)}
+}
+/* Album sleeve */
+.vt-sleeve{
+  position:absolute;z-index:3;width:76%;height:76%;
+  border-radius:18px;overflow:hidden;
+  box-shadow:0 22px 48px rgba(0,0,0,.55),0 0 0 1px rgba(255,255,255,.22);
+  transform:translate3d(0,0,0) scale(1);opacity:1;
+  transition:transform .82s cubic-bezier(.22,1,.36,1),opacity .58s ease;
+}
+.vt-intro.s-slide .vt-sleeve{transform:translate3d(-24%,0,0) scale(.96) rotate(-3deg)}
+.vt-intro.s-deck .vt-sleeve{transform:translate3d(-68%,8%,0) scale(.78) rotate(-8deg);opacity:0}
+.vt-cap{
+  position:relative;z-index:2;text-align:center;
+  display:flex;flex-direction:column;gap:2px;
+}
+.vt-cap-t{font-family:'Caveat',cursive;font-size:2rem;color:#fff;line-height:1.05}
+.vt-cap small{font-size:.82rem;color:rgba(255,222,235,.82);font-weight:600}
+@media (max-width:480px){
+  .alb-stage{width:196px;height:172px}
+  .alb-cover{width:172px;height:172px}
+  .alb-peek{width:156px;height:156px}
+  .vt-arm{height:120px}
+}

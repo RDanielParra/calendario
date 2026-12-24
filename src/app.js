@@ -985,7 +985,8 @@ function openDay(n, ev){
   showModal(`<span class="tag ${d.type}">${TYPE_LABEL[d.type]} · Día ${d.day}</span><h2>${esc(d.title)}</h2><div class="media" id="mmedia"></div><div class="msg">${msgHTML(d.message)}</div>${link}${coupon}${note}`);
   const m=$('#mmedia');
   renderMedia(m, d);
-  if(d.audioUrl){
+  const audioTracks=(Array.isArray(d.audioTracks)&&d.audioTracks.length)?d.audioTracks:(d.audioUrl?[{url:d.audioUrl,title:d.audioLabel||'Para ti',sub:d.audioSub||'Dale play bonita',theme:'love',lyrics:d.audioLyrics||[]}]:[]);
+  if(audioTracks.length){
     const aw=document.createElement('div'); aw.id='maud';
     if(d.audioStyle==='love'){
       aw.className='love-aud';
@@ -995,56 +996,247 @@ function openDay(n, ev){
         heartSoft:()=>`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 27.2S6 20.8 6 13c0-3.8 3-6.6 6.4-6.6 1.9 0 3.1 1 3.6 2 .5-1 1.7-2 3.6-2C23 6.4 26 9.2 26 13c0 7.8-10 14.2-10 14.2z" fill="#ffc1d6" stroke="#ff7aa8" stroke-width="1.4"/></svg>`,
         flower:()=>`<svg viewBox="0 0 32 32" aria-hidden="true"><g fill="#ffc7db"><ellipse cx="16" cy="8.5" rx="4.2" ry="6"/><ellipse cx="16" cy="8.5" rx="4.2" ry="6" transform="rotate(72 16 16)"/><ellipse cx="16" cy="8.5" rx="4.2" ry="6" transform="rotate(144 16 16)"/><ellipse cx="16" cy="8.5" rx="4.2" ry="6" transform="rotate(216 16 16)"/><ellipse cx="16" cy="8.5" rx="4.2" ry="6" transform="rotate(288 16 16)"/></g><circle cx="16" cy="16" r="3.4" fill="#ffe08a"/></svg>`,
         sparkle:(c='#ffe8a3')=>`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M16 3c.8 6.8 6.2 12.2 13 13-6.8.8-12.2 6.2-13 13-.8-6.8-6.2-12.2-13-13 6.8-.8 12.2-6.2 13-13z" fill="${c}"/></svg>`,
-        note:()=>`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 22V9.5L25 6.5V19" stroke="#ff9bc0" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="9.6" cy="22.8" rx="4.2" ry="3.2" transform="rotate(-18 9.6 22.8)" fill="#ff9bc0"/><ellipse cx="21.6" cy="19.8" rx="4.2" ry="3.2" transform="rotate(-18 21.6 19.8)" fill="#ff9bc0"/></svg>`,
+        note:(c='#ff9bc0')=>`<svg viewBox="0 0 32 32" aria-hidden="true"><path d="M13 22V9.5L25 6.5V19" stroke="${c}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" fill="none"/><ellipse cx="9.6" cy="22.8" rx="4.2" ry="3.2" transform="rotate(-18 9.6 22.8)" fill="${c}"/><ellipse cx="21.6" cy="19.8" rx="4.2" ry="3.2" transform="rotate(-18 21.6 19.8)" fill="${c}"/></svg>`,
+        planet:()=>`<svg viewBox="0 0 36 36" aria-hidden="true"><defs><radialGradient id="mpG" cx="35%" cy="32%" r="70%"><stop offset="0%" stop-color="#ffc9a6"/><stop offset="48%" stop-color="#e06746"/><stop offset="100%" stop-color="#8a2820"/></radialGradient></defs><circle cx="18" cy="18" r="10.2" fill="url(#mpG)"/><path d="M12.5 11.2c3-1.4 6.5-1.5 9.2-.2-2 1.2-4.8 1.5-7.4 1.2-1-.2-1.5-.5-1.8-1z" fill="#fff0e3" opacity=".55"/><path d="M10.4 19.5c3.5-1.2 6.8-.6 9.8.8 1.9.9 3.6.9 5.2.1-1.2 3-4.2 5-7.6 5-3.6 0-6.7-2.4-7.4-5.9z" fill="#7c231e" opacity=".38"/><circle cx="14.2" cy="15.8" r="1.8" fill="#9c3224" opacity=".48"/><circle cx="22.4" cy="17.2" r="1.4" fill="#7c231e" opacity=".42"/><circle cx="17.8" cy="22.2" r="1.1" fill="#ffc2a1" opacity=".3"/></svg>`,
         phones:()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 13a8 8 0 0 1 16 0" stroke="currentColor" stroke-width="2" stroke-linecap="round" fill="none"/><rect x="3" y="13" width="4" height="6" rx="2" fill="currentColor"/><rect x="17" y="13" width="4" height="6" rx="2" fill="currentColor"/></svg>`,
-        moon:()=>`<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M78 18A42 42 0 1 0 102 86 34 34 0 1 1 78 18z" fill="#ffe7b5" opacity=".78"/><path d="M90 26l2 7 7 2-7 2-2 7-2-7-7-2 7-2z" fill="#fff4d6"/><path d="M104 54l1.4 4.2 4.2 1.4-4.2 1.4-1.4 4.2-1.4-4.2-4.2-1.4 4.2-1.4z" fill="#ffd2e1"/></svg>`,
+        moon:()=>`<svg viewBox="0 0 120 120" aria-hidden="true"><defs><radialGradient id="mnHalo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ffeec6" stop-opacity=".42"/><stop offset="55%" stop-color="#ffd9e6" stop-opacity=".14"/><stop offset="100%" stop-color="#ffd9e6" stop-opacity="0"/></radialGradient></defs><circle cx="60" cy="60" r="58" fill="url(#mnHalo)"/><path d="M68 22A38 38 0 1 0 92 86 31 31 0 1 1 68 22z" fill="#ffefc7"/><path d="M84 30l2 6.5 6.5 2-6.5 2-2 6.5-2-6.5-6.5-2 6.5-2z" fill="#fff7e2"/><path d="M97 56l1.3 3.8 3.8 1.3-3.8 1.3-1.3 3.8-1.3-3.8-3.8-1.3 3.8-1.3z" fill="#ffd8e6"/></svg>`,
+        mars:()=>`<svg viewBox="0 0 140 140" aria-hidden="true"><defs><radialGradient id="marsHalo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#ff9973" stop-opacity=".45"/><stop offset="52%" stop-color="#d4553a" stop-opacity=".18"/><stop offset="100%" stop-color="#d4553a" stop-opacity="0"/></radialGradient><radialGradient id="marsG" cx="34%" cy="30%" r="72%"><stop offset="0%" stop-color="#ffd2b5"/><stop offset="32%" stop-color="#ea7d57"/><stop offset="68%" stop-color="#b43e2b"/><stop offset="100%" stop-color="#571b19"/></radialGradient><clipPath id="marsClip"><circle cx="70" cy="70" r="40"/></clipPath></defs><circle cx="70" cy="70" r="68" fill="url(#marsHalo)"/><circle cx="70" cy="70" r="40" fill="url(#marsG)"/><g clip-path="url(#marsClip)"><path d="M44 33c10-6 28-7 42-1-8 5-20 7-33 5-5-1-8-2-9-4z" fill="#fff0e3" opacity=".48"/><path d="M28 74c14-7 28-3 42 4 15 7 28 7 42 0v22H28z" fill="#6e211b" opacity=".42"/><path d="M36 58c10-5 24-4 36 2 8 4 16 3 22-2-2 6-10 10-20 9-12-1-24-6-38-9z" fill="#822820" opacity=".45"/><path d="M52 88c10-3 22-2 32 3 8 4 14 10 12 16H42c0-7 3-16 10-19z" fill="#4f1614" opacity=".36"/><circle cx="52" cy="54" r="6.5" fill="#9c3525" opacity=".4"/><circle cx="51" cy="53" r="4.8" fill="#d96747" opacity=".28"/><circle cx="84" cy="64" r="8" fill="#7c251c" opacity=".36"/><circle cx="64" cy="79" r="5" fill="#5e1b17" opacity=".36"/><circle cx="90" cy="46" r="3.4" fill="#ffc2a1" opacity=".28"/><circle cx="48" cy="70" r="3.2" fill="#8a2c21" opacity=".36"/></g></svg>`,
+        sun:()=>`<svg viewBox="0 0 140 140" aria-hidden="true"><defs><radialGradient id="sunHalo" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#fff1b8" stop-opacity=".62"/><stop offset="48%" stop-color="#ffb86b" stop-opacity=".22"/><stop offset="100%" stop-color="#ffb86b" stop-opacity="0"/></radialGradient><radialGradient id="sunCore" cx="38%" cy="34%" r="68%"><stop offset="0%" stop-color="#fff9db"/><stop offset="48%" stop-color="#ffd478"/><stop offset="100%" stop-color="#e38642"/></radialGradient></defs><circle cx="70" cy="70" r="68" fill="url(#sunHalo)"/><circle cx="70" cy="70" r="32" fill="url(#sunCore)"/></svg>`,
+        sunIcon:()=>`<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="7.5" fill="#ffd982"/><g stroke="#ffeab5" stroke-width="2" stroke-linecap="round"><path d="M18 4v4M18 28v4M4 18h4M28 18h4M8.2 8.2l2.8 2.8M25 25l2.8 2.8M27.8 8.2L25 11M11 25l-2.8 2.8"/></g></svg>`,
         play:()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>`,
-        pause:()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1.6" fill="currentColor"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.6" fill="currentColor"/></svg>`
+        pause:()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="5.5" width="4" height="13" rx="1.6" fill="currentColor"/><rect x="13.5" y="5.5" width="4" height="13" rx="1.6" fill="currentColor"/></svg>`,
+        prev:()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="6" width="2.4" height="12" rx="1.2" fill="currentColor"/><path d="M18.5 6.4v11.2L9.4 12z" fill="currentColor"/></svg>`,
+        next:()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 6.4v11.2L14.6 12z" fill="currentColor"/><rect x="16.1" y="6" width="2.4" height="12" rx="1.2" fill="currentColor"/></svg>`,
+        volOn:()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4z" fill="currentColor"/><path d="M16.2 8.8a4.6 4.6 0 0 1 0 6.4M18.8 6.4a8 8 0 0 1 0 11.2" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" fill="none"/></svg>`,
+        volOff:()=>`<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h4l5-4v13l-5-4H4z" fill="currentColor"/><path d="M16 9.5l5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>`
       };
-      const FLOAT_ART=[
-        ()=>LA_SVG.heart('#ff78a5','#ffd9e6'),
-        ()=>LA_SVG.heartSoft(),
-        ()=>LA_SVG.flower(),
-        ()=>LA_SVG.sparkle('#ffe8a3'),
-        ()=>LA_SVG.sparkle('#ffd6e6'),
-        ()=>LA_SVG.note()
-      ];
-      const lyr=Array.isArray(d.audioLyrics)?d.audioLyrics:[];
-      const lyrHTML=lyr.length?`<div class="la-lyrics" aria-label="Letra"><div class="la-ltrack">${lyr.map((l,i)=>`<div class="la-line" data-i="${i}" data-t="${l.t}">${esc(l.txt)}</div>`).join('')}</div></div>`:'';
-      aw.innerHTML=`<div class="la-hearts" aria-hidden="true"></div>
-        <div class="la-badge">${LA_SVG.phones()}<span>Ponte audífonos bonita</span></div>
-        <div class="la-top">
-          <div class="la-disc"><span class="la-core">${LA_SVG.heart('#ef5689','#ffd6e4')}</span></div>
-          <div class="la-meta">
-            <div class="la-title">${esc(d.audioLabel||'Para ti')}</div>
-            <div class="la-sub">${esc(d.audioSub||'Dale play bonita')}</div>
-            <div class="la-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-          </div>
-          <button type="button" class="la-play" aria-label="Reproducir">${LA_SVG.play()}</button>
-        </div>
-        ${lyrHTML}
-        <button type="button" class="la-expand">${LA_SVG.sparkle('#e05688')}<span>Ver en pantalla completa</span></button>
-        <div class="la-prog">
-          <span class="la-time" data-t="cur">0:00</span>
-          <div class="la-bar" role="slider" aria-label="Progreso" tabindex="0"><div class="la-fill"></div><span class="la-knob">${LA_SVG.heart('#e44c7d','#ffd2e2')}</span></div>
-          <span class="la-time" data-t="dur">0:00</span>
+      const THEME_ART={
+        love:[
+          ()=>LA_SVG.heart('#ff78a5','#ffd9e6'),
+          ()=>LA_SVG.heartSoft(),
+          ()=>LA_SVG.flower(),
+          ()=>LA_SVG.sparkle('#ffe8a3'),
+          ()=>LA_SVG.sparkle('#ffd6e6'),
+          ()=>LA_SVG.note('#ff9bc0')
+        ],
+        mars:[
+          ()=>LA_SVG.planet(),
+          ()=>LA_SVG.sparkle('#ffe8b0'),
+          ()=>LA_SVG.sparkle('#ffb899'),
+          ()=>LA_SVG.heart('#ff847c','#ffd7cc'),
+          ()=>LA_SVG.sparkle('#c6d4ff'),
+          ()=>LA_SVG.note('#ffb396')
+        ],
+        eres:[
+          ()=>LA_SVG.sunIcon(),
+          ()=>LA_SVG.sparkle('#fff0b8'),
+          ()=>LA_SVG.heart('#f2b263','#fff0d2'),
+          ()=>LA_SVG.note('#ffd27d'),
+          ()=>LA_SVG.sparkle('#a8e6cf'),
+          ()=>LA_SVG.flower()
+        ]
+      };
+      const multi=audioTracks.length>1;
+      const ALBUM_ART=`<svg viewBox="0 0 220 220" class="alb-svg" aria-hidden="true">
+        <defs>
+          <linearGradient id="albSky" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#19102e"/>
+            <stop offset="52%" stop-color="#4e1d3c"/>
+            <stop offset="100%" stop-color="#b2504c"/>
+          </linearGradient>
+          <radialGradient id="albGlow" cx="72%" cy="32%" r="52%">
+            <stop offset="0%" stop-color="#ffbe9e" stop-opacity=".55"/>
+            <stop offset="100%" stop-color="#ffbe9e" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="albMars" cx="34%" cy="32%" r="68%">
+            <stop offset="0%" stop-color="#ffd0b4"/>
+            <stop offset="48%" stop-color="#df6d56"/>
+            <stop offset="100%" stop-color="#7c2330"/>
+          </radialGradient>
+        </defs>
+        <rect width="220" height="220" fill="url(#albSky)"/>
+        <rect width="220" height="220" fill="url(#albGlow)"/>
+        <circle cx="32" cy="40" r="1.7" fill="#fff"/><circle cx="62" cy="24" r="1.2" fill="#ffe6f0"/>
+        <circle cx="110" cy="36" r="1.4" fill="#fff"/><circle cx="188" cy="26" r="1.8" fill="#fff3d6"/>
+        <circle cx="196" cy="108" r="1.2" fill="#fff"/><circle cx="26" cy="116" r="1.4" fill="#ffd9e6"/>
+        <circle cx="82" cy="106" r="1.1" fill="#fff"/><circle cx="144" cy="134" r="1.4" fill="#ffe6c8"/>
+        <path d="M58 58A20 20 0 1 0 76 88 16 16 0 1 1 58 58z" fill="#ffe8be"/>
+        <circle cx="152" cy="84" r="24" fill="url(#albMars)"/>
+        <path d="M137 68c8-5 19-5 28 0-6 4-14 5-22 3-3-1-5-2-6-3z" fill="#fff0e3" opacity=".48"/>
+        <path d="M131 92c9-4 17-2 25 2 7 3 13 3 18 0-4 9-12 14-22 14-10 0-18-6-21-16z" fill="#7c231e" opacity=".42"/>
+        <circle cx="143" cy="79" r="3.8" fill="#9c3525" opacity=".42"/>
+        <circle cx="160" cy="84" r="4.5" fill="#7c251c" opacity=".36"/>
+        <path d="M0 162q56-24 112-8t108-18v84H0z" fill="#2b122c" opacity=".58"/>
+        <path d="M0 182q60-18 118-4t102-12v54H0z" fill="#1b0b20" opacity=".78"/>
+        <path d="M24 166l1.5 4.5 4.5 1.5-4.5 1.5L24 178l-1.5-4.5L18 172l4.5-1.5z" fill="#fff0d4" opacity=".88"/>
+        <path d="M188 152l1.2 3.6 3.6 1.2-3.6 1.2-1.2 3.6-1.2-3.6-3.6-1.2 3.6-1.2z" fill="#ffd2e1" opacity=".85"/>
+        <text x="110" y="196" text-anchor="middle" fill="#fff5f8" font-family="Caveat,cursive" font-size="28" font-weight="700">Para mi niña</text>
+        <text x="110" y="211" text-anchor="middle" fill="#ffd8e4" font-family="Nunito,sans-serif" font-size="8.5" font-weight="700" letter-spacing="1.6" opacity=".85">MINI ÁLBUM · 2026</text>
+      </svg>`;
+      aw.className='alb-card';
+      aw.innerHTML=`<div class="la-badge alb-badge">${LA_SVG.phones()}<span>Ponte audífonos bonita</span></div>
+        <button type="button" class="alb-stage" aria-label="Reproducir mini álbum">
+          <div class="alb-peek" aria-hidden="true"><span class="alb-peek-lbl"></span></div>
+          <div class="alb-cover">${ALBUM_ART}<span class="alb-playfab">${LA_SVG.play()}</span></div>
+        </button>
+        <div class="alb-info">
+          <div class="alb-title">Para mi niña</div>
+          <div class="alb-sub">Toca la portada para escuchar · ${audioTracks.length} ${audioTracks.length===1?'canción':'canciones'}</div>
         </div>`;
-      const a=document.createElement('audio'); a.preload='metadata'; a.src=d.audioUrl; a.style.display='none';
+      const a=document.createElement('audio'); a.preload='metadata'; a.style.display='none';
       aw.appendChild(a);
-      const btn=aw.querySelector('.la-play'), fill=aw.querySelector('.la-fill'), bar=aw.querySelector('.la-bar'), knob=aw.querySelector('.la-knob');
-      const expandBtn=aw.querySelector('.la-expand');
-      const curEl=aw.querySelector('[data-t="cur"]'), durEl=aw.querySelector('[data-t="dur"]'), hearts=aw.querySelector('.la-hearts');
-      const lBox=aw.querySelector('.la-lyrics'), lTrack=aw.querySelector('.la-ltrack'), lLines=[...aw.querySelectorAll('.la-line')];
+      const albBtn=aw.querySelector('.alb-stage');
+
+      // Full-screen vinyl turntable intro overlay (sleeve -> vinyl slides out -> deck -> tonearm drops -> fade to lyrics)
+      const vt=document.createElement('div');
+      vt.className='vt-intro';
+      vt.innerHTML=`
+        <div class="vt-bg" aria-hidden="true"></div>
+        <button type="button" class="vt-skip">Saltar intro</button>
+        <div class="vt-scene">
+          <div class="vt-deck" aria-hidden="true">
+            <div class="vt-platter"></div>
+            <div class="vt-led"></div>
+          </div>
+          <div class="vt-vinyl" aria-hidden="true">
+            <div class="vt-grooves"></div>
+            <div class="vt-label"><span class="vt-lbl-t"></span><span class="vt-spindle"></span></div>
+          </div>
+          <div class="vt-arm-wrap" aria-hidden="true">
+            <div class="vt-arm-base"></div>
+            <div class="vt-arm"><span class="vt-head"></span></div>
+          </div>
+          <div class="vt-sleeve">${ALBUM_ART}</div>
+        </div>
+        <div class="vt-cap"><b class="vt-cap-t"></b><small>Poniendo el disco para ti…</small></div>`;
+      const vtLabelT=vt.querySelector('.vt-lbl-t'), vtCapT=vt.querySelector('.vt-cap-t'), vtSkip=vt.querySelector('.vt-skip');
+      let vtTimers=[], vtDone=true;
 
       // Full-screen romantic cinema overlay (custom hand-drawn SVGs only, zero emojis)
       const cin=document.createElement('div');
       cin.className='la-cinema';
       cin.innerHTML=`
         <div class="lc-bg" aria-hidden="true">
+          <div class="lc-sky lc-sky-a"></div>
+          <div class="lc-sky lc-sky-b"></div>
           <div class="lc-aurora"></div>
           <div class="lc-orb lc-o1"></div><div class="lc-orb lc-o2"></div><div class="lc-orb lc-o3"></div>
           <div class="lc-halo"><span class="lc-r1"></span><span class="lc-r2"></span><span class="lc-r3"></span></div>
-          <div class="lc-moon">${LA_SVG.moon()}</div>
+          <div class="lc-sky-pan">
+            <div class="lc-body lc-body-moon">${LA_SVG.moon()}</div>
+            <div class="lc-body lc-body-mars">${LA_SVG.mars()}</div>
+            <div class="lc-body lc-body-sun">
+              ${LA_SVG.sun()}
+              <span class="lc-nova-ring nr1"></span>
+              <span class="lc-nova-ring nr2"></span>
+              <span class="lc-nova-ring nr3"></span>
+              <span class="lc-nova-flare"></span>
+              <svg class="lc-nova-spikes" viewBox="0 0 240 240" aria-hidden="true">
+                <defs>
+                  <linearGradient id="spG" x1="0" y1="0" x2="1" y2="0">
+                    <stop offset="0%" stop-color="#fff" stop-opacity="0"/>
+                    <stop offset="50%" stop-color="#fff6d6" stop-opacity="1"/>
+                    <stop offset="100%" stop-color="#fff" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <rect x="0" y="118.2" width="240" height="3.6" fill="url(#spG)"/>
+                <rect x="118.2" y="0" width="3.6" height="240" fill="url(#spG)" transform="rotate(0 120 120)"/>
+                <rect x="24" y="119" width="192" height="2" fill="url(#spG)" transform="rotate(45 120 120)" opacity=".78"/>
+                <rect x="24" y="119" width="192" height="2" fill="url(#spG)" transform="rotate(-45 120 120)" opacity=".78"/>
+              </svg>
+            </div>
+            <svg class="lc-constellation" viewBox="0 0 260 170" aria-hidden="true">
+              <g class="lc-c-lines" stroke="#ffe7c8" stroke-width="1.35" stroke-linecap="round" fill="none">
+                <path d="M24 128 L66 86 L112 104 L152 54 L208 68 L236 32" pathLength="1"/>
+                <path d="M112 104 L132 142 L182 126 L208 68" pathLength="1"/>
+              </g>
+              <g class="lc-c-dots" fill="#fff6e6">
+                <circle cx="24" cy="128" r="2.8"/><circle cx="66" cy="86" r="3.4"/>
+                <circle cx="112" cy="104" r="3.1"/><circle cx="152" cy="54" r="3.8"/>
+                <circle cx="208" cy="68" r="3.0"/><circle cx="236" cy="32" r="2.6"/>
+                <circle cx="132" cy="142" r="2.5"/><circle cx="182" cy="126" r="2.8"/>
+              </g>
+            </svg>
+          </div>
+          <svg class="lc-mars-horizon" viewBox="0 0 1200 180" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="mhGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#8e3b2e" stop-opacity=".46"/>
+                <stop offset="45%" stop-color="#3a1724" stop-opacity=".86"/>
+                <stop offset="100%" stop-color="#0d0a1a" stop-opacity="1"/>
+              </linearGradient>
+            </defs>
+            <path d="M0 112 Q180 58 380 96 T790 76 Q1010 52 1200 104 V180 H0 Z" fill="url(#mhGrad)"/>
+            <path d="M0 138 Q260 96 540 128 T1040 114 Q1125 110 1200 126 V180 H0 Z" fill="#1b0e20" opacity=".72"/>
+          </svg>
+          <svg class="lc-love-glow" viewBox="0 0 240 220" aria-hidden="true">
+            <defs>
+              <radialGradient id="lgCore" cx="50%" cy="50%" r="50%">
+                <stop offset="0%" stop-color="#ffd580" stop-opacity=".34"/>
+                <stop offset="45%" stop-color="#ff7da8" stop-opacity=".18"/>
+                <stop offset="100%" stop-color="#ff7da8" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <circle cx="120" cy="110" r="108" fill="url(#lgCore)"/>
+            <path d="M120 172s-58-35-58-76c0-20 15-35 34-35 12 0 19 6 24 13 5-7 12-13 24-13 19 0 34 15 34 35 0 41-58 76-58 76z" fill="none" stroke="#ffd89c" stroke-width="1.4" opacity=".28"/>
+          </svg>
+          <div class="lc-petals"></div>
+          <div class="lc-nebula" aria-hidden="true">
+            <span class="nb-cloud nb-1"></span>
+            <span class="nb-cloud nb-2"></span>
+            <span class="nb-cloud nb-3"></span>
+            <svg class="lc-nebula-svg" viewBox="0 0 1200 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <defs>
+                <radialGradient id="nbCore" cx="22%" cy="28%" r="55%">
+                  <stop offset="0%" stop-color="#ffdfa0" stop-opacity=".42"/>
+                  <stop offset="35%" stop-color="#ff8a6b" stop-opacity=".28"/>
+                  <stop offset="72%" stop-color="#9e3f78" stop-opacity=".14"/>
+                  <stop offset="100%" stop-color="#090c1c" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="nbSwirlA" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ffb87d" stop-opacity=".48"/>
+                  <stop offset="45%" stop-color="#db5f92" stop-opacity=".34"/>
+                  <stop offset="100%" stop-color="#5d388a" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="nbSwirlB" x1="1" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#58d6c9" stop-opacity=".38"/>
+                  <stop offset="48%" stop-color="#4e78d4" stop-opacity=".28"/>
+                  <stop offset="100%" stop-color="#1b1433" stop-opacity="0"/>
+                </linearGradient>
+                <linearGradient id="nbPillar" x1="0" y1="1" x2="0" y2="0">
+                  <stop offset="0%" stop-color="#221230" stop-opacity=".75"/>
+                  <stop offset="55%" stop-color="#6b325c" stop-opacity=".36"/>
+                  <stop offset="88%" stop-color="#f2a26b" stop-opacity=".28"/>
+                  <stop offset="100%" stop-color="#ffe8b8" stop-opacity=".06"/>
+                </linearGradient>
+              </defs>
+              <rect width="1200" height="720" fill="url(#nbCore)"/>
+              <!-- Sweeping ionized nebula gas filaments -->
+              <path d="M-40 240 C160 80, 380 120, 560 280 S960 480, 1260 260 L1260 410 C980 590, 740 440, 520 330 S180 200, -40 360 Z" fill="url(#nbSwirlA)"/>
+              <path d="M1240 120 C980 240, 760 120, 520 260 S180 540, -60 430 L-60 590 C220 680, 480 420, 720 340 S1020 380, 1240 260 Z" fill="url(#nbSwirlB)"/>
+              <path d="M120 40 C340 160, 460 320, 720 300 S1080 140, 1240 220 L1240 150 C1020 90, 820 220, 560 210 S280 20, 80 -20 Z" fill="url(#nbSwirlA)" opacity=".62"/>
+              <!-- Sculpted space dust pillars (Carina / Pillars of Creation inspired) -->
+              <path d="M180 740 C205 610, 260 545, 290 470 C310 420, 365 405, 378 448 C395 505, 355 560, 415 625 C455 668, 495 700, 520 740 Z" fill="url(#nbPillar)"/>
+              <path d="M840 740 C860 595, 920 515, 955 430 C978 372, 1030 355, 1052 405 C1070 450, 1040 535, 1098 595 C1132 630, 1168 682, 1190 740 Z" fill="url(#nbPillar)" opacity=".85"/>
+              <!-- Delicate bright shockwave dust ribbons -->
+              <path d="M-20 310 C220 140, 460 220, 680 340 S1060 460, 1240 310" fill="none" stroke="#ffd8a8" stroke-width="1.8" opacity=".42"/>
+              <path d="M1240 200 C980 300, 720 220, 500 320 S160 520, -20 440" fill="none" stroke="#9ef0e4" stroke-width="1.4" opacity=".36"/>
+              <!-- Embedded baby-star clusters inside the nebula -->
+              <g fill="#fff8e3">
+                <circle cx="290" cy="450" r="2.6"/><circle cx="342" cy="418" r="1.8"/><circle cx="245" cy="310" r="2.2"/>
+                <circle cx="485" cy="245" r="2.4"/><circle cx="620" cy="308" r="3.0"/><circle cx="710" cy="285" r="1.9"/>
+                <circle cx="835" cy="340" r="2.5"/><circle cx="965" cy="382" r="2.8"/><circle cx="1015" cy="418" r="1.7"/>
+                <circle cx="540" cy="415" r="1.8"/><circle cx="420" cy="182" r="2.1"/><circle cx="780" cy="192" r="2.3"/>
+              </g>
+              <g fill="#ffd2e4" opacity=".9">
+                <circle cx="315" cy="265" r="2.0"/><circle cx="595" cy="218" r="1.8"/><circle cx="890" cy="248" r="2.4"/>
+                <circle cx="670" cy="442" r="1.9"/><circle cx="155" cy="385" r="2.0"/>
+              </g>
+            </svg>
+          </div>
+          <div class="lc-nova-flash" aria-hidden="true"></div>
+          <div class="lc-sunrays" aria-hidden="true"></div>
+          <div class="lc-motes" aria-hidden="true"></div>
           <div class="lc-stars"></div>
           <div class="lc-shoot"></div>
           <div class="lc-fx"></div>
@@ -1052,10 +1244,11 @@ function openDay(n, ev){
         <button type="button" class="lc-close" aria-label="Cerrar"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
         <div class="lc-head">
           <div class="la-disc lc-disc"><span class="la-core">${LA_SVG.heart('#ef5689','#ffd6e4')}</span></div>
-          <div>
-            <div class="lc-title">${esc(d.audioLabel||'Para ti')}</div>
-            <div class="lc-sub">${esc(d.audioSub||'Solo para ti, bonita')}</div>
+          <div class="lc-hmeta">
+            <div class="lc-title"></div>
+            <div class="lc-sub"></div>
           </div>
+          ${multi?`<span class="lc-idx" id="lcIdx">1 / ${audioTracks.length}</span>`:''}
         </div>
         <div class="lc-stage" aria-live="polite">
           <div class="lc-beat">
@@ -1067,27 +1260,125 @@ function openDay(n, ev){
         <div class="lc-foot">
           <div class="lc-prog">
             <span class="lc-time" data-t="cur">0:00</span>
-            <div class="lc-bar"><div class="lc-fill"></div><span class="lc-knob">${LA_SVG.heart('#ff78a8','#ffe0ec')}</span></div>
+            <div class="lc-bar" role="slider" aria-label="Progreso de la canción" tabindex="0"><div class="lc-track"><div class="lc-fill"></div><span class="lc-knob">${LA_SVG.heart('#ff78a8','#ffe0ec')}</span></div></div>
             <span class="lc-time" data-t="dur">0:00</span>
           </div>
           <div class="lc-ctrl">
             <div class="la-bars lc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+            ${multi?`<button type="button" class="lc-skip lc-prev" aria-label="Canción anterior">${LA_SVG.prev()}</button>`:''}
             <button type="button" class="lc-play" aria-label="Reproducir">${LA_SVG.play()}</button>
+            ${multi?`<button type="button" class="lc-skip lc-next" aria-label="Siguiente canción">${LA_SVG.next()}</button>`:''}
             <div class="la-bars lc-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="lc-vol">
+            <button type="button" class="lc-vbtn" aria-label="Silenciar o activar sonido">${LA_SVG.volOn()}</button>
+            <input type="range" class="lc-vrange" min="0" max="1" step="0.02" aria-label="Volumen">
           </div>
         </div>`;
       const cStars=cin.querySelector('.lc-stars'), cFx=cin.querySelector('.lc-fx'), cShoot=cin.querySelector('.lc-shoot');
-      const cHalo=cin.querySelector('.lc-halo'), cAurora=cin.querySelector('.lc-aurora');
-      const cOrbs=[...cin.querySelectorAll('.lc-orb')];
+      const cSkyA=cin.querySelector('.lc-sky-a'), cSkyB=cin.querySelector('.lc-sky-b');
+      let frontSky=cSkyA, backSky=cSkyB, curSkyKey='';
+      const SKY_GRAD={
+        'love:verse':'linear-gradient(150deg,#2d1022 0%,#5b1d3d 48%,#311329 100%)',
+        'love:bridge':'linear-gradient(150deg,#2d1620 0%,#683148 48%,#4a2a24 100%)',
+        'love:climax':'linear-gradient(150deg,#3d0e28 0%,#8f1e51 50%,#4f1333 100%)',
+        'love:outro':'linear-gradient(150deg,#271022 0%,#5c2345 50%,#36182c 100%)',
+        'mars:verse':'linear-gradient(155deg,#0d1026 0%,#26193b 48%,#3b1c2e 100%)',
+        'mars:bridge':'linear-gradient(155deg,#13142e 0%,#45203a 50%,#5e2829 100%)',
+        'mars:climax':'linear-gradient(155deg,#1b102d 0%,#6d2536 48%,#8f3b2e 100%)',
+        'mars:outro':'linear-gradient(155deg,#090b1c 0%,#1d1532 52%,#2e1628 100%)',
+        'eres:verse':'linear-gradient(155deg,#0c1724 0%,#1a3140 50%,#3d2b38 100%)',
+        'eres:bridge':'linear-gradient(155deg,#102230 0%,#264a50 48%,#5e3848 100%)',
+        'eres:climax':'linear-gradient(155deg,#1c162c 0%,#66313c 46%,#c4783e 100%)',
+        'eres:outro':'linear-gradient(155deg,#09121e 0%,#1a2c3d 52%,#3a2436 100%)'
+      };
+      const setSky=(theme, mood, instant=false)=>{
+        const key=`${theme}:${mood}`;
+        if(key===curSkyKey && !instant) return;
+        curSkyKey=key;
+        const grad=SKY_GRAD[key]||SKY_GRAD[`${theme}:verse`]||SKY_GRAD['love:verse'];
+        if(instant){
+          frontSky.style.transition='none';
+          frontSky.style.background=grad;
+          frontSky.style.opacity='1';
+          backSky.style.opacity='0';
+          frontSky.offsetHeight;
+          frontSky.style.transition='';
+          return;
+        }
+        backSky.style.transition='none';
+        backSky.style.background=grad;
+        backSky.style.opacity='0';
+        backSky.offsetHeight;
+        backSky.style.transition='';
+        backSky.style.opacity='1';
+        frontSky.style.opacity='0';
+        const tmp=frontSky; frontSky=backSky; backSky=tmp;
+      };
+      const cHalo=cin.querySelector('.lc-halo'), cAurora=cin.querySelector('.lc-aurora'), cSkyPan=cin.querySelector('.lc-sky-pan');
+      const cPetals=cin.querySelector('.lc-petals'), cConst=cin.querySelector('.lc-constellation'), cMotes=cin.querySelector('.lc-motes');
       const isMob = window.matchMedia && window.matchMedia('(max-width: 640px)').matches;
-      const starCount = isMob ? 26 : 44;
+      // Spawn warm floating golden morning motes for "Eres"
+      if(cMotes){
+        const moteCount = isMob ? 12 : 22;
+        for(let i=0;i<moteCount;i++){
+          const m=document.createElement('span');
+          m.className='lc-mote';
+          m.style.left=(Math.random()*100)+'%';
+          m.style.top=(Math.random()*100)+'%';
+          const sz=3+Math.random()*4.5;
+          m.style.width=sz+'px'; m.style.height=sz+'px';
+          m.style.animationDelay=(-Math.random()*10)+'s';
+          m.style.animationDuration=(7+Math.random()*7)+'s';
+          cMotes.appendChild(m);
+        }
+      }
+      // Spawn gentle drifting golden-rose petals for "Te amo y más" (El Libro de la Vida marigold vibe)
+      if(cPetals){
+        const petalCount = isMob ? 9 : 16;
+        for(let i=0;i<petalCount;i++){
+          const p=document.createElement('span');
+          p.className='lc-petal';
+          p.style.left=(Math.random()*100)+'%';
+          p.style.animationDelay=(-Math.random()*14)+'s';
+          p.style.animationDuration=(10+Math.random()*8)+'s';
+          p.style.setProperty('--pd',(Math.random()*120-60)+'px');
+          const sc=0.75+Math.random()*0.65;
+          p.style.transform=`scale(${sc})`;
+          cPetals.appendChild(p);
+        }
+      }
+      const cVolBtn=cin.querySelector('.lc-vbtn'), cVolRange=cin.querySelector('.lc-vrange');
+      let lastVol = Math.max(0.05, Math.min(1, parseFloat(localStorage.getItem('adv_alb_vol_v2') || '0.25') || 0.25));
+      a.volume = lastVol;
+      cVolRange.value = String(lastVol);
+      const syncVolUI=()=>{
+        const muted = a.muted || a.volume <= 0.005;
+        cVolBtn.innerHTML = muted ? LA_SVG.volOff() : LA_SVG.volOn();
+        cVolRange.style.setProperty('--vp', (muted ? 0 : Math.round(a.volume*100)) + '%');
+      };
+      syncVolUI();
+      cVolRange.oninput=()=>{
+        const v=parseFloat(cVolRange.value);
+        a.muted = (v <= 0.005);
+        a.volume = v;
+        if(v > 0.02){ lastVol=v; try{ localStorage.setItem('adv_alb_vol_v2', String(v)); }catch(_){} }
+        syncVolUI();
+      };
+      cVolBtn.onclick=()=>{
+        if(a.muted || a.volume <= 0.005){ a.muted=false; a.volume=lastVol; cVolRange.value=String(lastVol); }
+        else { a.muted=true; cVolRange.value='0'; }
+        syncVolUI();
+      };
+      const cTitle=cin.querySelector('.lc-title'), cSub=cin.querySelector('.lc-sub'), cIdx=cin.querySelector('.lc-idx'), cCore=cin.querySelector('.lc-disc .la-core');
+      const starCount = isMob ? 34 : 58;
       for(let i=0;i<starCount;i++){
         const s=document.createElement('span');
         s.style.left=(Math.random()*100)+'%';
         s.style.top=(Math.random()*100)+'%';
         s.style.animationDelay=(Math.random()*4)+'s';
         s.style.animationDuration=(2.2+Math.random()*3.2)+'s';
-        const sz=2+Math.random()*2.8;
+        const sz=1.8+Math.random()*2.8;
         s.style.width=sz+'px'; s.style.height=sz+'px';
         cStars.appendChild(s);
       }
@@ -1096,10 +1387,10 @@ function openDay(n, ev){
         if(!cShoot||!cin.classList.contains('open'))return;
         const st=document.createElement('span');
         st.className='lc-meteor'+(bright?' bright':'');
-        st.style.left=(12+Math.random()*78)+'%';
-        st.style.top=(4+Math.random()*42)+'%';
-        st.style.setProperty('--len',(bright?190:120+Math.random()*65)+'px');
-        st.style.animationDuration=(0.85+Math.random()*0.45)+'s';
+        st.style.left=(10+Math.random()*80)+'%';
+        st.style.top=(4+Math.random()*44)+'%';
+        st.style.setProperty('--len',(bright?195:125+Math.random()*65)+'px');
+        st.style.animationDuration=(0.82+Math.random()*0.45)+'s';
         cShoot.appendChild(st);
         setTimeout(()=>st.remove(),1500);
       };
@@ -1109,12 +1400,14 @@ function openDay(n, ev){
       const mvNext=cin.querySelector('.lc-mv-next');
       let frontSlot=slotA, backSlot=slotB;
       const cPlay=cin.querySelector('.lc-play'), cClose=cin.querySelector('.lc-close');
+      const cPrev=cin.querySelector('.lc-prev'), cNext=cin.querySelector('.lc-next');
       const cFill=cin.querySelector('.lc-fill'), cKnob=cin.querySelector('.lc-knob'), cBar=cin.querySelector('.lc-bar');
       const cCur=cin.querySelector('[data-t="cur"]'), cDur=cin.querySelector('[data-t="dur"]');
-      const cardBars=[...aw.querySelectorAll('.la-bars i')];
       const cinBarsL=[...cin.querySelectorAll('.lc-bars:first-child i')];
       const cinBarsR=[...cin.querySelectorAll('.lc-bars:last-child i')];
-      const cDisc=cin.querySelector('.lc-disc');
+
+      let curTrackIdx=0, curTrack=audioTracks[0], lyr=[];
+      let activeIdx=-1, cTimer=null, fired={};
 
       // Real-time audio-reactive soundwaves via Web Audio API
       let audioCtx=null, analyser=null, freqData=null, rafId=null;
@@ -1131,7 +1424,6 @@ function openDay(n, ev){
           src.connect(analyser);
           analyser.connect(audioCtx.destination);
           freqData=new Uint8Array(analyser.frequencyBinCount);
-          aw.classList.add('has-viz');
           cin.classList.add('has-viz');
         }catch(_){}
       };
@@ -1139,16 +1431,17 @@ function openDay(n, ev){
       const tickViz=(ts)=>{
         if(a.paused||!analyser||!freqData){ rafId=null; return; }
         rafId=requestAnimationFrame(tickViz);
-        if(ts - lastVizTs < (isMob ? 48 : 30)) return; // ~20fps mobile / ~33fps desktop = silky & cool battery
+        if(ts - lastVizTs < (isMob ? 48 : 30)) return;
         lastVizTs=ts;
         analyser.getByteFrequencyData(freqData);
-        const bins=[2,4,7,11,16];
+        const bins=[1,3,5,7,10];
+        const gains=[1.05,1.35,1.70,2.25,2.90];
         let sum=0;
         for(let i=0;i<5;i++){
-          const v=freqData[bins[i]]/255;
+          const raw=freqData[bins[i]]/255;
+          const v=Math.min(1, Math.pow(raw, 0.72) * gains[i]);
           sum+=v;
-          const sc=(0.28 + v*0.95).toFixed(3);
-          if(cardBars[i]) cardBars[i].style.transform=`scaleY(${sc})`;
+          const sc=(0.24 + v*0.92).toFixed(3);
           if(cinBarsL[4-i]) cinBarsL[4-i].style.transform=`scaleY(${sc})`;
           if(cinBarsR[i]) cinBarsR[i].style.transform=`scaleY(${sc})`;
         }
@@ -1167,29 +1460,17 @@ function openDay(n, ev){
           mvBeat.style.transform=`translate3d(0,0,0) scale(${pulse})`;
         }
         const now=performance.now();
-        if(bass>0.64 && now-lastShoot>(isMob?2200:1600)){
+        const isMars = curTrack.theme==='mars';
+        if(bass>(isMars?0.58:0.64) && now-lastShoot>(isMob?2000:1450)){
           lastShoot=now;
-          shootStar(bass>0.80);
+          shootStar(bass>0.76);
         }
       };
 
-      const positionTrack=(box,track,lines,idx,instant)=>{
-        if(!box||!track||!lines[idx])return;
-        const el=lines[idx];
-        const y=Math.max(0, el.offsetTop - (box.clientHeight/2) + (el.clientHeight/2));
-        if(instant){
-          const prev=track.style.transition;
-          track.style.transition='none';
-          track.style.transform=`translate3d(0,${-y}px,0)`;
-          track.offsetHeight;
-          track.style.transition=prev||'';
-        }else{
-          track.style.transform=`translate3d(0,${-y}px,0)`;
-        }
+      const pickArt=()=>{
+        const pool=THEME_ART[curTrack.theme]||THEME_ART.love;
+        return pool[Math.floor(Math.random()*pool.length)]();
       };
-
-      let activeIdx=-1, hTimer=null, cTimer=null, fired={};
-      const pickArt=()=>FLOAT_ART[Math.floor(Math.random()*FLOAT_ART.length)]();
       const burst=(count)=>{
         const n=isMob?Math.ceil(count*0.6):count;
         for(let i=0;i<n;i++){
@@ -1223,38 +1504,102 @@ function openDay(n, ev){
       };
       const openCin=()=>{
         if(!cin.isConnected) document.body.appendChild(cin);
-        requestAnimationFrame(()=>{
-          cin.classList.add('open');
-        });
+        requestAnimationFrame(()=>{ cin.classList.add('open'); });
         if(!cTimer){ spawnCin(); cTimer=setInterval(spawnCin, isMob?780:520); }
       };
       const closeCin=()=>{
         cin.classList.remove('open');
         if(cTimer){ clearInterval(cTimer); cTimer=null; }
+        clearVtTimers();
+        if(!a.paused) a.pause();
+        duck(false);
       };
+      const clearVtTimers=()=>{ vtTimers.forEach(clearTimeout); vtTimers=[]; };
+      const finishVinylIntro=()=>{
+        if(vtDone)return;
+        vtDone=true;
+        clearVtTimers();
+        vt.classList.add('s-fade');
+        openCin();
+        a.currentTime=0;
+        a.play().catch(()=>{});
+        setTimeout(()=>{
+          vt.className='vt-intro';
+          if(vt.parentNode) vt.remove();
+        },650);
+      };
+      const playVinylIntro=(startIdx=0)=>{
+        initAudioViz();
+        if(audioCtx&&audioCtx.state==='suspended') audioCtx.resume();
+        duck(true);
+        loadTrack(startIdx, false);
+        // Prime audio playback inside user gesture so autoplay works cleanly on phones
+        try{
+          a.muted=true;
+          const p=a.play();
+          if(p&&p.then) p.then(()=>{ a.pause(); a.currentTime=0; a.muted=false; }).catch(()=>{ a.muted=false; });
+          else { a.pause(); a.currentTime=0; a.muted=false; }
+        }catch(_){ a.muted=false; }
+        vtDone=false;
+        clearVtTimers();
+        vtLabelT.textContent=curTrack.title||'Para ti';
+        vtCapT.textContent=curTrack.title||'Para ti';
+        vt.dataset.theme=curTrack.theme||'love';
+        vt.className='vt-intro';
+        if(!vt.isConnected) document.body.appendChild(vt);
+        requestAnimationFrame(()=>{
+          vt.classList.add('open');
+          vtTimers.push(setTimeout(()=>vt.classList.add('s-slide'), 460));
+          vtTimers.push(setTimeout(()=>vt.classList.add('s-deck'), 1180));
+          vtTimers.push(setTimeout(()=>vt.classList.add('s-arm'), 1820));
+          vtTimers.push(setTimeout(finishVinylIntro, 2550));
+        });
+      };
+      vtSkip.onclick=finishVinylIntro;
       cClose.onclick=closeCin;
-      expandBtn.onclick=()=>{ initAudioViz(); if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume(); openCin(); if(a.paused) a.play().catch(()=>{}); };
+      albBtn.onclick=()=>playVinylIntro(0);
 
       const syncLyric=t=>{
-        if(!lLines.length)return;
+        const moods=curTrack.moods||[{t:0,mood:'verse'},{t:62,mood:'bridge'},{t:118,mood:'climax'},{t:152,mood:'outro'}];
+        let mood=moods[0].mood;
+        for(let i=0;i<moods.length;i++){ if(t>=moods[i].t) mood=moods[i].mood; else break; }
+        const thNow=curTrack.theme||'love';
+        cin.dataset.mood=mood;
+        setSky(thNow, mood, false);
+        // Light up Mars constellation right as "Contemplemos las constelaciones" plays (1:25.8)
+        if(cConst){
+          cConst.classList.toggle('is-drawn', thNow==='mars' && t>=84.5);
+        }
+        // Eres: Star -> MEGA Supernova explosion (climax) -> sculpted cosmic Nebula
+        if(thNow==='eres'){
+          const prevStage = cin.dataset.nova;
+          const stage = t>=225 ? 'settled' : (t>=184 ? 'burst2' : (t>=104 ? 'nebula' : (t>=79 ? 'burst1' : 'star')));
+          cin.dataset.nova = stage;
+          if(prevStage !== stage && (stage==='burst1' || stage==='burst2')){
+            burst(28);
+            shootStar(true);
+            setTimeout(()=>shootStar(true), 240);
+            setTimeout(()=>shootStar(false), 540);
+          }
+        } else {
+          delete cin.dataset.nova;
+        }
+        const bursts=curTrack.bursts||[];
+        bursts.forEach((b,bi)=>{
+          const key='b'+bi;
+          if(t>=b.t && !fired[key]){
+            fired[key]=1;
+            burst(b.count||14);
+            const mc=b.meteors||1;
+            for(let m=0;m<mc;m++) setTimeout(()=>shootStar(m<2), m*340);
+          }
+        });
+        if(!lyr.length)return;
         let idx=0;
         for(let i=0;i<lyr.length;i++){ if(t>=lyr[i].t-0.12) idx=i; else break; }
-        const mood = t>=152?'outro':t>=118?'climax':t>=62?'bridge':'verse';
-        cin.dataset.mood=mood;
-        if(t>=6.5 && !fired.s1){ fired.s1=1; burst(12); shootStar(true); }
-        if(t>=62.2 && !fired.s2){ fired.s2=1; burst(16); shootStar(true); setTimeout(()=>shootStar(false),420); }
-        if(t>=118.0 && !fired.s3){ fired.s3=1; burst(24); shootStar(true); setTimeout(()=>shootStar(true),320); setTimeout(()=>shootStar(false),740); }
-        if(t>=152.0 && !fired.s4){ fired.s4=1; burst(28); shootStar(true); setTimeout(()=>shootStar(true),360); }
         if(idx===activeIdx) return;
         const firstRun = (activeIdx === -1);
         activeIdx=idx;
-        lLines.forEach((el,i)=>{
-          el.classList.toggle('is-active',i===idx);
-          el.classList.toggle('is-past',i<idx);
-          el.classList.toggle('is-near',Math.abs(i-idx)===1);
-        });
-        positionTrack(lBox,lTrack,lLines,idx,false);
-        // Zero-flicker dual-layer cinematic crossfade (outgoing floats up, incoming rises in)
         if(cStage && frontSlot && backSlot){
           const nextTxt = lyr[idx].txt;
           if(firstRun){
@@ -1265,13 +1610,11 @@ function openDay(n, ev){
             const outgoing = frontSlot;
             const incoming = backSlot;
             frontSlot = incoming; backSlot = outgoing;
-            // Prep incoming cleanly below without transition
             incoming.style.transition = 'none';
             incoming.textContent = nextTxt;
             incoming.className = 'lc-slot';
-            incoming.offsetHeight; // commit starting frame
+            incoming.offsetHeight;
             incoming.style.transition = '';
-            // Trigger silky simultaneous crossfade
             outgoing.className = 'lc-slot is-out';
             incoming.className = 'lc-slot is-in';
           }
@@ -1285,84 +1628,139 @@ function openDay(n, ev){
           }
         }
       };
-      if(lLines.length) syncLyric(0);
       const jumpTo=t=>{
         initAudioViz(); if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
         a.currentTime=t;
-        if(t<6) fired={};
+        if(t<5) fired={};
         if(a.paused) a.play().catch(()=>{});
         syncLyric(t);
       };
-      lLines.forEach(el=>{ el.onclick=()=>jumpTo(parseFloat(el.dataset.t)||0); });
       if(mvNext) mvNext.onclick=()=>{ if(activeIdx+1<lyr.length) jumpTo(lyr[activeIdx+1].t); };
 
-      const spawnHeart=()=>{
-        if(!document.body.contains(aw)||a.paused)return;
-        const h=document.createElement('span');
-        h.innerHTML=pickArt();
-        const sz=16+Math.random()*12;
-        h.style.width=sz+'px'; h.style.height=sz+'px';
-        h.style.left=(8+Math.random()*84)+'%';
-        h.style.setProperty('--drift',(Math.random()*46-23)+'px');
-        h.style.animationDuration=(2.4+Math.random()*1.2)+'s';
-        hearts.appendChild(h);
-        setTimeout(()=>h.remove(),3800);
+      const loadTrack=(i, autoPlay=false)=>{
+        const prevIdx = curTrackIdx;
+        curTrackIdx=(i+audioTracks.length)%audioTracks.length;
+        curTrack=audioTracks[curTrackIdx];
+        const th=curTrack.theme||'love';
+        const changed = (prevIdx !== curTrackIdx);
+        cin.dataset.theme=th;
+        cin.dataset.mood='verse';
+        // Horizontal panoramic sky & starfield pan (works for any number of tracks!)
+        if(cSkyPan){
+          cSkyPan.dataset.pos = th==='mars' ? 'mars' : (th==='eres' ? 'eres' : 'moon');
+        }
+        if(cStars){
+          cStars.style.transform = `translate3d(${curTrackIdx * 8}%, 0, 0)`;
+        }
+        setSky(th, 'verse', !changed);
+        if(changed){
+          setTimeout(()=>shootStar(true), 320);
+          setTimeout(()=>shootStar(false), 780);
+        }
+        cTitle.textContent=curTrack.title||'Para ti';
+        cSub.textContent=curTrack.sub||'Solo para ti, bonita';
+        if(cIdx) cIdx.textContent=`${curTrackIdx+1} / ${audioTracks.length}`;
+        const coreSVG=th==='mars'?LA_SVG.planet():(th==='eres'?LA_SVG.sunIcon():LA_SVG.heart('#ef5689','#ffd6e4'));
+        cCore.innerHTML=coreSVG;
+        lyr=Array.isArray(curTrack.lyrics)?curTrack.lyrics:[];
+        cFill.style.width='0%'; cKnob.style.left='0%';
+        cCur.textContent='0:00'; cDur.textContent='0:00';
+        fired={}; activeIdx=-1;
+        frontSlot.textContent=''; backSlot.textContent='';
+        frontSlot.className='lc-slot'; backSlot.className='lc-slot';
+        if(mvNext) mvNext.textContent='';
+        a.src=curTrack.url;
+        a.load();
+        if(lyr.length) syncLyric(0);
+        if(autoPlay){
+          initAudioViz(); if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume();
+          a.play().catch(()=>{});
+        }
       };
+
+      if(cPrev) cPrev.onclick=()=>loadTrack(curTrackIdx-1, true);
+      if(cNext) cNext.onclick=()=>loadTrack(curTrackIdx+1, true);
+      loadTrack(0, false);
+
       const setPlay=on=>{
-        aw.classList.toggle('playing',on);
         cin.classList.toggle('playing',on);
-        btn.innerHTML=on?LA_SVG.pause():LA_SVG.play();
+        aw.classList.toggle('playing',on);
         cPlay.innerHTML=on?LA_SVG.pause():LA_SVG.play();
-        btn.setAttribute('aria-label',on?'Pausar':'Reproducir');
         cPlay.setAttribute('aria-label',on?'Pausar':'Reproducir');
         if(on){
           duck(true);
-          if(!hTimer){ spawnHeart(); hTimer=setInterval(spawnHeart, isMob?760:500); }
           if(cin.classList.contains('open') && !cTimer){ spawnCin(); cTimer=setInterval(spawnCin, isMob?780:520); }
           if(analyser && !rafId) rafId=requestAnimationFrame(tickViz);
         }else{
           duck(false);
-          if(hTimer){ clearInterval(hTimer); hTimer=null; }
           if(cTimer){ clearInterval(cTimer); cTimer=null; }
           if(rafId){ cancelAnimationFrame(rafId); rafId=null; }
-          [...cardBars,...cinBarsL,...cinBarsR].forEach(b=>b.style.transform='scaleY(0.28)');
+          [...cinBarsL,...cinBarsR].forEach(b=>b.style.transform='scaleY(0.28)');
         }
       };
-      btn.onclick=()=>{ initAudioViz(); if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume(); if(a.paused){ openCin(); a.play().catch(()=>{}); } else a.pause(); };
       cPlay.onclick=()=>{ initAudioViz(); if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume(); if(a.paused) a.play().catch(()=>{}); else a.pause(); };
       a.addEventListener('play',()=>setPlay(true));
       a.addEventListener('pause',()=>setPlay(false));
       a.addEventListener('ended',()=>{
-        setPlay(false); fill.style.width='0%'; cFill.style.width='0%';
-        if(knob)knob.style.left='0%'; cKnob.style.left='0%';
-        curEl.textContent='0:00'; cCur.textContent='0:00';
+        if(multi && curTrackIdx < audioTracks.length-1){
+          loadTrack(curTrackIdx+1, true);
+          return;
+        }
+        setPlay(false); cFill.style.width='0%'; cKnob.style.left='0%';
+        cCur.textContent='0:00';
         fired={}; activeIdx=-1; syncLyric(0);
       });
-      a.addEventListener('loadedmetadata',()=>{ const d=fmt(a.duration); durEl.textContent=d; cDur.textContent=d; });
+      a.addEventListener('loadedmetadata',()=>{ cDur.textContent=fmt(a.duration); });
       a.addEventListener('timeupdate',()=>{
-        const ct=fmt(a.currentTime);
-        curEl.textContent=ct; cCur.textContent=ct;
+        if(scrubbing) return;
+        cCur.textContent=fmt(a.currentTime);
         syncLyric(a.currentTime);
         if(isFinite(a.duration)&&a.duration>0){
           const pct=(100*a.currentTime/a.duration)+'%';
-          fill.style.width=pct; cFill.style.width=pct;
-          if(knob) knob.style.left=pct;
+          cFill.style.width=pct;
           cKnob.style.left=pct;
-          const dt=fmt(a.duration); durEl.textContent=dt; cDur.textContent=dt;
+          cDur.textContent=fmt(a.duration);
         }
       });
-      const scrub=(el,e)=>{
-        if(!isFinite(a.duration)||a.duration<=0)return;
+      let scrubbing=false;
+      const pctFromEvent=(el,e)=>{
         const r=el.getBoundingClientRect();
-        jumpTo(Math.max(0,Math.min(1,(e.clientX-r.left)/r.width))*a.duration);
+        const cx = e.clientX != null ? e.clientX : (e.touches && e.touches[0] ? e.touches[0].clientX : r.left);
+        return Math.max(0, Math.min(1, (cx - r.left) / Math.max(1, r.width)));
       };
-      bar.onclick=e=>scrub(bar,e);
-      cBar.onclick=e=>scrub(cBar,e);
-      a.addEventListener('error',()=>{if(hTimer)clearInterval(hTimer);if(cTimer)clearInterval(cTimer);cin.remove();aw.remove();});
+      const seekPct=(p)=>{
+        if(!isFinite(a.duration)||a.duration<=0)return;
+        const pct=(p*100)+'%';
+        cFill.style.width=pct; cKnob.style.left=pct;
+        const target=p*a.duration;
+        cCur.textContent=fmt(target);
+        jumpTo(target);
+      };
+      cBar.addEventListener('pointerdown',e=>{
+        e.preventDefault();
+        scrubbing=true;
+        try{ cBar.setPointerCapture(e.pointerId); }catch(_){}
+        seekPct(pctFromEvent(cBar,e));
+      });
+      cBar.addEventListener('pointermove',e=>{
+        if(!scrubbing)return;
+        const p=pctFromEvent(cBar,e);
+        const pct=(p*100)+'%';
+        cFill.style.width=pct; cKnob.style.left=pct;
+        if(isFinite(a.duration)&&a.duration>0) cCur.textContent=fmt(p*a.duration);
+      });
+      const endScrub=e=>{
+        if(!scrubbing)return;
+        scrubbing=false;
+        seekPct(pctFromEvent(cBar,e));
+      };
+      cBar.addEventListener('pointerup',endScrub);
+      cBar.addEventListener('pointercancel',()=>{ scrubbing=false; });
+      a.addEventListener('error',()=>{clearVtTimers();if(cTimer)clearInterval(cTimer);vt.remove();cin.remove();aw.remove();});
     }else{
       aw.className='aud-wrap';
       if(d.audioLabel){ const lb=document.createElement('b'); lb.textContent=d.audioLabel; aw.appendChild(lb); }
-      const a=document.createElement('audio'); a.controls=true; a.preload='none'; a.src=d.audioUrl; aw.appendChild(a);
+      const a=document.createElement('audio'); a.controls=true; a.preload='none'; a.src=audioTracks[0].url; aw.appendChild(a);
       a.addEventListener('play',()=>duck(true)); a.addEventListener('pause',()=>duck(false)); a.addEventListener('ended',()=>duck(false));
       a.addEventListener('error',()=>aw.remove());
     }

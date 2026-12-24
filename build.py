@@ -65,6 +65,16 @@ def main():
             u = im["url"] if isinstance(im, dict) else im
             if u:
                 wanted.add(u)
+        if d.get("audioTracks"):
+            valid_tracks = []
+            for tr in d["audioTracks"]:
+                u = tr.get("url")
+                if u and (ROOT / "private" / u).exists():
+                    wanted.add(u)
+                    valid_tracks.append(tr)
+                elif u:
+                    print(f"aviso: falta private/{u} (track omitido hasta que lo agregues)", file=sys.stderr)
+            d["audioTracks"] = valid_tracks
 
     gate = node(H53 + "console.log(h53(process.argv[1].trim().toLowerCase()))", cfg["gate_code"]).strip()
     shutil.copy(ROOT / "src/index.html", dist / "index.html")
