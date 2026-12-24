@@ -653,34 +653,50 @@ audio{width:100%;margin-top:8px}
 .lc-title{font-weight:800;font-size:1.18rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}
 .lc-sub{font-size:.82rem;color:rgba(255,222,235,.86);margin-top:2px}
 
-.lc-lyrics{
+/* Cinematic Music-Video Lyric Stage (60fps GPU-only, zero blur) */
+.lc-stage{
   position:relative;z-index:2;flex:1;min-height:0;
-  width:100%;max-width:860px;margin:12px auto;
-  overflow:hidden;text-align:center;
-  -webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);
-  mask-image:linear-gradient(180deg,transparent 0%,#000 18%,#000 82%,transparent 100%);
+  width:100%;max-width:860px;margin:0 auto;padding:0 18px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  text-align:center;
+  transition:opacity .28s ease,transform .28s cubic-bezier(.22,1,.36,1);
 }
-.lc-ltrack{
-  padding:36vh 14px;
-  will-change:transform;
-  transition:transform .85s cubic-bezier(.22,1,.36,1);
-}
-.lc-line{
-  padding:11px 8px;margin:4px 0;
+.lc-stage.swapping .lc-mv-curr{opacity:0;transform:translate3d(0,14px,0) scale(.96)}
+.lc-stage.swapping .lc-mv-prev{opacity:0;transform:translate3d(0,-8px,0)}
+.lc-stage.swapping .lc-mv-next{opacity:.15;transform:translate3d(0,6px,0)}
+.lc-mv-prev,.lc-mv-next{
   font-family:'Caveat',cursive;
-  font-size:clamp(1.65rem,4.8vw,2.45rem);line-height:1.24;
-  color:rgba(255,220,235,.28);
-  opacity:.52;transform:scale(.92);
-  cursor:pointer;
-  transition:color .68s cubic-bezier(.22,1,.36,1),transform .68s cubic-bezier(.22,1,.36,1),opacity .68s cubic-bezier(.22,1,.36,1),text-shadow .68s ease;
+  font-size:clamp(1.25rem,3.6vw,1.8rem);line-height:1.25;
+  color:rgba(255,222,238,.44);
+  cursor:pointer;min-height:1.4em;max-width:92%;
+  transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),color .3s ease;
 }
-.lc-line.is-near{color:rgba(255,230,240,.62);opacity:.78;transform:scale(.97)}
-.lc-line.is-active{
+.lc-mv-prev{opacity:.36}
+.lc-mv-next{opacity:.54}
+.lc-mv-prev:hover,.lc-mv-next:hover{color:rgba(255,240,247,.88)}
+.lc-mv-curr{
+  display:flex;flex-direction:column;align-items:center;
+  max-width:94%;
+  will-change:transform,opacity;
+  transition:opacity .32s ease,transform .14s ease-out;
+}
+.lc-mv-txt{
+  --p:0%;
+  font-family:'Caveat',cursive;
+  font-size:clamp(2.35rem,8.4vw,4.35rem);
+  font-weight:700;line-height:1.12;letter-spacing:.005em;
   color:#fff;
-  font-size:clamp(2.25rem,7.2vw,3.9rem);
-  font-weight:700;
-  opacity:1;transform:scale(1.05);
-  text-shadow:0 0 22px rgba(255,140,188,.85);
+  background:linear-gradient(90deg,#ffffff 0%,#ffe0ec var(--p),rgba(255,220,238,.48) var(--p),rgba(255,220,238,.48) 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-shadow:0 0 26px rgba(255,140,190,.35);
+}
+.lc-mv-line{
+  display:block;width:min(62%,220px);height:2.5px;margin-top:14px;border-radius:999px;
+  background:linear-gradient(90deg,rgba(255,180,210,.2),#ff9bc0,#ffe6b3);
+  transform-origin:left center;transform:scaleX(0);
+  will-change:transform;
 }
 /* Real-time Web Audio bars (GPU scaleY only -> zero reflow) */
 .has-viz.playing .la-bars i,.has-viz.playing .lc-bars i{

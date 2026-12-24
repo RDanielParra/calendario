@@ -1057,7 +1057,11 @@ function openDay(n, ev){
             <div class="lc-sub">${esc(d.audioSub||'Solo para ti, bonita')}</div>
           </div>
         </div>
-        <div class="lc-lyrics"><div class="lc-ltrack">${lyr.map((l,i)=>`<div class="lc-line" data-i="${i}" data-t="${l.t}">${esc(l.txt)}</div>`).join('')}</div></div>
+        <div class="lc-stage" aria-live="polite">
+          <div class="lc-mv-prev"></div>
+          <div class="lc-mv-curr"><span class="lc-mv-txt"></span><i class="lc-mv-line"></i></div>
+          <div class="lc-mv-next"></div>
+        </div>
         <div class="lc-foot">
           <div class="lc-prog">
             <span class="lc-time" data-t="cur">0:00</span>
@@ -1097,7 +1101,9 @@ function openDay(n, ev){
         cShoot.appendChild(st);
         setTimeout(()=>st.remove(),1500);
       };
-      const cBox=cin.querySelector('.lc-lyrics'), cTrack=cin.querySelector('.lc-ltrack'), cLines=[...cin.querySelectorAll('.lc-line')];
+      const cStage=cin.querySelector('.lc-stage');
+      const mvPrev=cin.querySelector('.lc-mv-prev'), mvCurr=cin.querySelector('.lc-mv-curr');
+      const mvTxt=cin.querySelector('.lc-mv-txt'), mvLine=cin.querySelector('.lc-mv-line'), mvNext=cin.querySelector('.lc-mv-next');
       const cPlay=cin.querySelector('.lc-play'), cClose=cin.querySelector('.lc-close');
       const cFill=cin.querySelector('.lc-fill'), cKnob=cin.querySelector('.lc-knob'), cBar=cin.querySelector('.lc-bar');
       const cCur=cin.querySelector('[data-t="cur"]'), cDur=cin.querySelector('[data-t="dur"]');
@@ -1151,6 +1157,10 @@ function openDay(n, ev){
         }
         if(cAurora){
           cAurora.style.opacity=(0.35+avg*0.35).toFixed(2);
+        }
+        if(mvCurr){
+          const ms=(1+avg*0.045).toFixed(3);
+          mvCurr.style.transform=`scale(${ms})`;
         }
         const now=performance.now();
         if(bass>0.64 && now-lastShoot>(isMob?2200:1600)){
@@ -1211,7 +1221,6 @@ function openDay(n, ev){
         if(!cin.isConnected) document.body.appendChild(cin);
         requestAnimationFrame(()=>{
           cin.classList.add('open');
-          positionTrack(cBox,cTrack,cLines,Math.max(0,activeIdx),true);
         });
         if(!cTimer){ spawnCin(); cTimer=setInterval(spawnCin, isMob?780:520); }
       };
@@ -1222,6 +1231,15 @@ function openDay(n, ev){
       cClose.onclick=closeCin;
       expandBtn.onclick=()=>{ initAudioViz(); if(audioCtx&&audioCtx.state==='suspended')audioCtx.resume(); openCin(); if(a.paused) a.play().catch(()=>{}); };
 
+      const updateMVProgress=(t)=>{
+        if(!mvTxt||!lyr.length||activeIdx<0)return;
+        const start=lyr[activeIdx].t;
+        const end=(activeIdx+1<lyr.length)?lyr[activeIdx+1].t:(isFinite(a.duration)&&a.duration>start?a.duration:start+4);
+        const dur=Math.max(0.6, end-start);
+        const p=Math.max(0, Math.min(1, (t-start)/dur));
+        mvTxt.style.setProperty('--p', (p*100).toFixed(1)+'%');
+        if(mvLine) mvLine.style.transform=`scaleX(${p.toFixed(3)})`;
+      };
       const syncLyric=t=>{
         if(!lLines.length)return;
         let idx=0;
@@ -1232,15 +1250,27 @@ function openDay(n, ev){
         if(t>=62.2 && !fired.s2){ fired.s2=1; burst(16); shootStar(true); setTimeout(()=>shootStar(false),420); }
         if(t>=118.0 && !fired.s3){ fired.s3=1; burst(24); shootStar(true); setTimeout(()=>shootStar(true),320); setTimeout(()=>shootStar(false),740); }
         if(t>=152.0 && !fired.s4){ fired.s4=1; burst(28); shootStar(true); setTimeout(()=>shootStar(true),360); }
-        if(idx===activeIdx)return;
+        if(idx===activeIdx){ updateMVProgress(t); return; }
         activeIdx=idx;
-        [lLines,cLines].forEach(arr=>arr.forEach((el,i)=>{
+        lLines.forEach((el,i)=>{
           el.classList.toggle('is-active',i===idx);
           el.classList.toggle('is-past',i<idx);
           el.classList.toggle('is-near',Math.abs(i-idx)===1);
-        }));
+        });
         positionTrack(lBox,lTrack,lLines,idx,false);
-        if(cin.classList.contains('open')) positionTrack(cBox,cTrack,cLines,idx,false);
+        // Music-video hero lyric crossfade
+        if(cStage && mvTxt){
+          cStage.classList.add('swapping');
+          setTimeout(()=>{
+            mvPrev.textContent = idx>0 ? lyr[idx-1].txt : '';
+            mvTxt.textContent = lyr[idx].txt;
+            mvTxt.style.setProperty('--p','0%');
+            if(mvLine) mvLine.style.transform='scaleX(0)';
+            mvNext.textContent = idx+1<lyr.length ? lyr[idx+1].txt : '';
+            cStage.classList.remove('swapping');
+            updateMVProgress(a.currentTime);
+          },160);
+        }
       };
       if(lLines.length) syncLyric(0);
       const jumpTo=t=>{
@@ -1251,7 +1281,8 @@ function openDay(n, ev){
         syncLyric(t);
       };
       lLines.forEach(el=>{ el.onclick=()=>jumpTo(parseFloat(el.dataset.t)||0); });
-      cLines.forEach(el=>{ el.onclick=()=>jumpTo(parseFloat(el.dataset.t)||0); });
+      if(mvNext) mvNext.onclick=()=>{ if(activeIdx+1<lyr.length) jumpTo(lyr[activeIdx+1].t); };
+      if(mvPrev) mvPrev.onclick=()=>{ if(activeIdx>0) jumpTo(lyr[activeIdx-1].t); };
 
       const spawnHeart=()=>{
         if(!document.body.contains(aw)||a.paused)return;
