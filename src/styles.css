@@ -653,50 +653,52 @@ audio{width:100%;margin-top:8px}
 .lc-title{font-weight:800;font-size:1.18rem;color:#fff;text-shadow:0 2px 10px rgba(0,0,0,.25)}
 .lc-sub{font-size:.82rem;color:rgba(255,222,235,.86);margin-top:2px}
 
-/* Cinematic Music-Video Lyric Stage (60fps GPU-only, zero blur) */
+/* Zero-flicker dual-layer Music-Video Lyric Stage (60fps GPU-only) */
 .lc-stage{
   position:relative;z-index:2;flex:1;min-height:0;
-  width:100%;max-width:860px;margin:0 auto;padding:0 18px;
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  width:100%;max-width:860px;margin:0 auto;padding:0 20px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
   text-align:center;
-  transition:opacity .28s ease,transform .28s cubic-bezier(.22,1,.36,1);
 }
-.lc-stage.swapping .lc-mv-curr{opacity:0;transform:translate3d(0,14px,0) scale(.96)}
-.lc-stage.swapping .lc-mv-prev{opacity:0;transform:translate3d(0,-8px,0)}
-.lc-stage.swapping .lc-mv-next{opacity:.15;transform:translate3d(0,6px,0)}
-.lc-mv-prev,.lc-mv-next{
+.lc-beat{
+  position:relative;width:100%;min-height:clamp(108px,22vh,180px);
+  display:grid;place-items:center;
+  will-change:transform;
+}
+.lc-slot{
+  grid-area:1/1;
+  width:100%;max-width:96%;
   font-family:'Caveat',cursive;
-  font-size:clamp(1.25rem,3.6vw,1.8rem);line-height:1.25;
-  color:rgba(255,222,238,.44);
-  cursor:pointer;min-height:1.4em;max-width:92%;
-  transition:opacity .45s ease,transform .45s cubic-bezier(.22,1,.36,1),color .3s ease;
-}
-.lc-mv-prev{opacity:.36}
-.lc-mv-next{opacity:.54}
-.lc-mv-prev:hover,.lc-mv-next:hover{color:rgba(255,240,247,.88)}
-.lc-mv-curr{
-  display:flex;flex-direction:column;align-items:center;
-  max-width:94%;
-  will-change:transform,opacity;
-  transition:opacity .32s ease,transform .14s ease-out;
-}
-.lc-mv-txt{
-  --p:0%;
-  font-family:'Caveat',cursive;
-  font-size:clamp(2.35rem,8.4vw,4.35rem);
+  font-size:clamp(2.45rem,8.8vw,4.55rem);
   font-weight:700;line-height:1.12;letter-spacing:.005em;
   color:#fff;
-  background:linear-gradient(90deg,#ffffff 0%,#ffe0ec var(--p),rgba(255,220,238,.48) var(--p),rgba(255,220,238,.48) 100%);
-  -webkit-background-clip:text;
-  background-clip:text;
-  -webkit-text-fill-color:transparent;
-  text-shadow:0 0 26px rgba(255,140,190,.35);
+  text-shadow:0 0 28px rgba(255,135,190,.82),0 4px 18px rgba(28,8,22,.42);
+  opacity:0;
+  transform:translate3d(0,30px,0) scale(.94);
+  pointer-events:none;
+  will-change:transform,opacity;
+  transition:opacity .72s cubic-bezier(.22,1,.36,1),transform .72s cubic-bezier(.22,1,.36,1);
 }
-.lc-mv-line{
-  display:block;width:min(62%,220px);height:2.5px;margin-top:14px;border-radius:999px;
-  background:linear-gradient(90deg,rgba(255,180,210,.2),#ff9bc0,#ffe6b3);
-  transform-origin:left center;transform:scaleX(0);
-  will-change:transform;
+.lc-slot.is-in{
+  opacity:1;
+  transform:translate3d(0,0,0) scale(1);
+}
+.lc-slot.is-out{
+  opacity:0;
+  transform:translate3d(0,-30px,0) scale(.96);
+}
+.lc-mv-next{
+  font-family:'Caveat',cursive;
+  font-size:clamp(1.25rem,3.6vw,1.75rem);line-height:1.25;
+  color:rgba(255,222,238,.52);
+  cursor:pointer;min-height:1.4em;max-width:88%;
+  transition:opacity .65s ease,color .3s ease;
+}
+.lc-mv-next:hover{color:rgba(255,244,249,.92)}
+/* Subtle music-video radial vignette framing */
+.la-cinema::after{
+  content:'';position:absolute;inset:0;pointer-events:none;z-index:1;
+  background:radial-gradient(ellipse 80% 72% at 50% 50%,transparent 52%,rgba(16,4,14,.42) 100%);
 }
 /* Real-time Web Audio bars (GPU scaleY only -> zero reflow) */
 .has-viz.playing .la-bars i,.has-viz.playing .lc-bars i{
